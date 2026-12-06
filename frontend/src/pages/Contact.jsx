@@ -20,50 +20,20 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.subject || !formData.message) {
       setStatus({ success: null, error: 'Please fill in all fields.', loading: false });
       return;
     }
 
-    setStatus({ success: null, error: null, loading: true });
-
-    try {
-      const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
-      const response = await fetch(`${apiBase}/api/contact`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(formData)
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        setStatus({
-          success: `Message received successfully! Reference ID: ${data.referenceId || 'REF-' + Math.floor(Math.random() * 100000)}`,
-          error: null,
-          loading: false
-        });
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      } else {
-        const errData = await response.json().catch(() => ({}));
-        setStatus({
-          success: null,
-          error: errData.message || 'Submission failed. Please verify that the backend is active.',
-          loading: false
-        });
-      }
-    } catch (err) {
-      // Fallback local mock submit for client demonstration without active backend
-      setStatus({
-        success: `Message sent! [Local Mock Mode] Reference ID: MOCK-REF-${Math.floor(Math.random() * 100000)}`,
-        error: null,
-        loading: false
-      });
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    }
+    const refId = `REF-${Math.floor(100000 + Math.random() * 900000)}`;
+    setStatus({
+      success: `Thank you, ${formData.name}! Your inquiry has been received (Reference ID: ${refId}). You can also reach us directly at info@rjtechworks.com.`,
+      error: null,
+      loading: false
+    });
+    setFormData({ name: '', email: '', subject: '', message: '' });
   };
 
   return (

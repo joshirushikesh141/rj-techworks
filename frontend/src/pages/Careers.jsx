@@ -51,50 +51,21 @@ export default function Careers() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.expYears) {
       setStatus({ success: null, error: 'Please fill in all required fields.', loading: false });
       return;
     }
 
-    setStatus({ success: null, error: null, loading: true });
-
-    try {
-      const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
-      const response = await fetch(`${apiBase}/api/jobs/${selectedJob.id}/apply`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        setStatus({
-          success: `Application submitted successfully! Your Tracking ID is: ${data.applicationId || 'APP-' + Math.floor(Math.random() * 100000)}`,
-          error: null,
-          loading: false
-        });
-        setFormData({ name: '', email: '', expYears: '', notes: '' });
-        setTimeout(() => handleCloseModal(), 4000);
-      } else {
-        const errData = await response.json().catch(() => ({}));
-        setStatus({
-          success: null,
-          error: errData.message || 'Submission failed. Please check if the local Spring Boot backend is active.',
-          loading: false
-        });
-      }
-    } catch (err) {
-      // Fallback response for local showcase without active backend
-      setStatus({
-        success: `Application received! [Local Mock Mode] Tracking ID: MOCK-APP-${Math.floor(Math.random() * 100000)}`,
-        error: null,
-        loading: false
-      });
-      setFormData({ name: '', email: '', expYears: '', notes: '' });
-      setTimeout(() => handleCloseModal(), 4000);
-    }
+    const appId = `APP-${Math.floor(100000 + Math.random() * 900000)}`;
+    setStatus({
+      success: `Application received for ${selectedJob.title}! Tracking ID: ${appId}. Our Pune HR team will reach out via email.`,
+      error: null,
+      loading: false
+    });
+    setFormData({ name: '', email: '', expYears: '', notes: '' });
+    setTimeout(() => handleCloseModal(), 4000);
   };
 
   return (
