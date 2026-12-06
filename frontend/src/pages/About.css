@@ -1,0 +1,149 @@
+/* --- PAGE HEADER --- */
+.page-header-section {
+  padding: 8rem 0 3rem 0;
+  background: radial-gradient(circle at top, var(--bg-tertiary) 0%, var(--bg-primary) 70%);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.page-header-section h1 {
+  font-size: 2.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.page-header-lead {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* --- NARRATIVE SECTION --- */
+.lead-text {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.about-narrative p {
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+}
+
+.mandate-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mandate-list li strong {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--accent-primary);
+  margin-bottom: 0.25rem;
+}
+
+/* --- VALUES --- */
+.value-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.value-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* --- TIMELINE --- */
+.timeline-container {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.timeline-container::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  background: var(--border-color);
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -1px;
+}
+
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 1rem 2rem;
+  box-sizing: border-box;
+}
+
+.timeline-item:nth-child(odd) {
+  left: 0;
+  text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+  left: 50%;
+  text-align: left;
+}
+
+.timeline-year {
+  position: absolute;
+  top: 1.5rem;
+  width: 60px;
+  height: 30px;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  z-index: 2;
+}
+
+.timeline-item:nth-child(odd) .timeline-year {
+  right: -30px;
+}
+
+.timeline-item:nth-child(even) .timeline-year {
+  left: -30px;
+}
+
+.timeline-content h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent-primary);
+}
+
+.timeline-content p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Responsive timeline for mobile */
+@media (max-width: 768px) {
+  .timeline-container::after {
+    left: 20px;
+  }
+  
+  .timeline-item {
+    width: 100%;
+    padding-left: 3rem;
+    padding-right: 0;
+    text-align: left !important;
+  }
+  
+  .timeline-item:nth-child(even) {
+    left: 0;
+  }
+  
+  .timeline-item:nth-child(odd) .timeline-year,
+  .timeline-item:nth-child(even) .timeline-year {
+    left: -10px;
+  }
+}

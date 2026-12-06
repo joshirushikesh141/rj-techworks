@@ -1,0 +1,53 @@
+.team-section-block {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.team-meta {
+  margin-bottom: 1rem;
+}
+
+.team-meta h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.team-role {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  display: inline-block;
+  margin-top: 0.25rem;
+}
+
+.team-bio {
+  color: var(--text-secondary);
+  font-size: 0.925rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.team-skills {
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: auto;
+}
+
+.team-skills strong {
+  color: var(--text-primary);
+}
+
+.team-skills span {
+  color: var(--accent-primary);
+  font-weight: 500;
+}

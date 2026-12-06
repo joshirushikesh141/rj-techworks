@@ -1,0 +1,40 @@
+.industry-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ind-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  margin-bottom: 1.5rem;
+  transition: transform var(--transition-normal);
+}
+
+.industry-card:hover .ind-icon-box {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.ind-icon-box svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+}
+
+.industry-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.industry-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}

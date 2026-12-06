@@ -1,0 +1,150 @@
+.product-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+  align-items: center;
+  padding: 3rem;
+}
+
+@media (min-width: 992px) {
+  .product-row {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  
+  .product-row:nth-child(even) {
+    direction: rtl;
+  }
+  
+  .product-row:nth-child(even) .product-info-col,
+  .product-row:nth-child(even) .product-architecture-col {
+    direction: ltr;
+  }
+}
+
+.product-tagline {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin-bottom: 1rem;
+}
+
+.product-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.product-features h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.product-features ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.product-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Architecture Card Styling */
+.arch-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 2rem;
+}
+
+.arch-card h4 {
+  font-size: 1.1rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.arch-metrics {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.metric-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+}
+
+.metric-box span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.metric-box strong {
+  font-size: 1.25rem;
+  color: var(--accent-primary);
+}
+
+.arch-stack h5 {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.stack-tag {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Architecture Diagram Layout */
+.arch-diagram {
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
+  text-align: center;
+}
+
+.diag-label {
+  display: inline-block;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.diag-label.bold-label {
+  border-color: var(--border-glow);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.diag-arrow {
+  color: var(--accent-primary);
+  margin: 0.25rem 0;
+  font-weight: bold;
+}

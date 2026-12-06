@@ -1,0 +1,76 @@
+.tech-category-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.category-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.tech-items-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
+  margin-top: auto;
+}
+
+@media (min-width: 576px) {
+  .tech-items-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.tech-spec-box {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+}
+
+.tech-spec-box strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--accent-primary);
+  margin-bottom: 0.25rem;
+}
+
+.tech-spec-box p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Methodology Section CSS */
+.method-card {
+  position: relative;
+  overflow: hidden;
+  padding-top: 3.5rem;
+}
+
+.method-num {
+  position: absolute;
+  top: 1rem;
+  left: 2rem;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--accent-soft);
+  line-height: 1;
+}
+
+.method-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+}
+
+.method-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
