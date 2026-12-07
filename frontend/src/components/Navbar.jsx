@@ -14,7 +14,7 @@ export default function Navbar({ currentPage, setCurrentPage }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [theme, setTheme] = useState('dark');
-  const [palette, setPalette] = useState('ocean');
+  const [palette, setPalette] = useState('amber');
   const paletteRef = useRef(null);
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export default function Navbar({ currentPage, setCurrentPage }) {
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme') || 'dark';
-    const savedPalette = localStorage.getItem('color-palette') || 'ocean';
+    const savedPalette = localStorage.getItem('color-palette') || 'amber';
     setTheme(savedTheme);
     setPalette(savedPalette);
     document.documentElement.setAttribute('data-theme', savedTheme);
