@@ -20,18 +20,29 @@
 
   --container-max: 1260px;
 
-  /* Default fallback accents */
-  --accent-primary: #00f2fe;
-  --accent-secondary: #4facfe;
-  --accent-tertiary: #38bdf8;
-  --accent-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-  --accent-gradient-hover: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  --accent-soft: rgba(0, 242, 254, 0.1);
-  --border-glow: rgba(0, 242, 254, 0.28);
-  --shadow-glow: 0 0 32px rgba(0, 242, 254, 0.25);
-  --hero-glow-1: rgba(0, 242, 254, 0.16);
-  --hero-glow-2: rgba(79, 172, 254, 0.12);
-  --hero-glow-3: rgba(56, 189, 248, 0.08);
+  /* Default fallback accents (Sunset Amber Day Mode) */
+  --bg-primary: #fffaf5;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #fef1e4;
+  --bg-glass: rgba(255, 255, 255, 0.85);
+  --bg-mesh: radial-gradient(circle at 20% 20%, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border-color: rgba(15, 23, 42, 0.09);
+  --card-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.1);
+
+  --accent-primary: #d97706;
+  --accent-secondary: #e11d48;
+  --accent-tertiary: #ea580c;
+  --accent-gradient: linear-gradient(135deg, #d97706 0%, #e11d48 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #e11d48 0%, #d97706 100%);
+  --accent-soft: rgba(217, 119, 6, 0.1);
+  --border-glow: rgba(217, 119, 6, 0.28);
+  --shadow-glow: 0 8px 28px rgba(217, 119, 6, 0.2);
+  --hero-glow-1: rgba(217, 119, 6, 0.12);
+  --hero-glow-2: rgba(225, 29, 72, 0.1);
+  --hero-glow-3: rgba(234, 88, 12, 0.08);
 }
 
 /* --- BASE DAY (LIGHT) & NIGHT (DARK) SURFACES --- */
@@ -65,115 +76,8 @@
   --card-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.1);
 }
 
-/* --- MULTIPLE COLOR COMBINATIONS (DAY & DARK MODES) --- */
-
-/* 1. Ocean Cyan (Default) */
-[data-theme='dark'][data-palette='ocean'],
-[data-theme='dark']:not([data-palette]) {
-  --accent-primary: #00f2fe;
-  --accent-secondary: #4facfe;
-  --accent-tertiary: #6366f1;
-  --accent-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 55%, #6366f1 100%);
-  --accent-gradient-hover: linear-gradient(135deg, #6366f1 0%, #4facfe 50%, #00f2fe 100%);
-  --accent-soft: rgba(0, 242, 254, 0.1);
-  --border-glow: rgba(0, 242, 254, 0.32);
-  --shadow-glow: 0 0 32px rgba(0, 242, 254, 0.25);
-  --hero-glow-1: rgba(0, 242, 254, 0.16);
-  --hero-glow-2: rgba(79, 172, 254, 0.14);
-  --hero-glow-3: rgba(99, 102, 241, 0.12);
-}
-
-[data-theme='light'][data-palette='ocean'],
-[data-theme='light']:not([data-palette]) {
-  --accent-primary: #0284c7;
-  --accent-secondary: #2563eb;
-  --accent-tertiary: #4f46e5;
-  --accent-gradient: linear-gradient(135deg, #0284c7 0%, #2563eb 55%, #4f46e5 100%);
-  --accent-gradient-hover: linear-gradient(135deg, #4f46e5 0%, #2563eb 50%, #0284c7 100%);
-  --accent-soft: rgba(2, 132, 199, 0.09);
-  --border-glow: rgba(37, 99, 235, 0.28);
-  --shadow-glow: 0 8px 28px rgba(37, 99, 235, 0.2);
-  --hero-glow-1: rgba(2, 132, 199, 0.12);
-  --hero-glow-2: rgba(37, 99, 235, 0.1);
-  --hero-glow-3: rgba(79, 70, 229, 0.08);
-}
-
-/* 2. Royal Violet */
-[data-theme='dark'][data-palette='violet'] {
-  --bg-primary: #0b0914;
-  --bg-secondary: #131022;
-  --bg-tertiary: #1c1730;
-  --bg-glass: rgba(19, 16, 34, 0.74);
-  --accent-primary: #c084fc;
-  --accent-secondary: #f472b6;
-  --accent-tertiary: #818cf8;
-  --accent-gradient: linear-gradient(135deg, #a855f7 0%, #ec4899 60%, #818cf8 100%);
-  --accent-gradient-hover: linear-gradient(135deg, #818cf8 0%, #ec4899 50%, #a855f7 100%);
-  --accent-soft: rgba(192, 132, 252, 0.12);
-  --border-glow: rgba(192, 132, 252, 0.34);
-  --shadow-glow: 0 0 32px rgba(168, 85, 247, 0.28);
-  --hero-glow-1: rgba(168, 85, 247, 0.18);
-  --hero-glow-2: rgba(236, 72, 153, 0.14);
-  --hero-glow-3: rgba(129, 140, 248, 0.12);
-}
-
-[data-theme='light'][data-palette='violet'] {
-  --bg-primary: #faf7ff;
-  --bg-secondary: #ffffff;
-  --bg-tertiary: #f3ecff;
-  --bg-glass: rgba(255, 255, 255, 0.84);
-  --accent-primary: #7c3aed;
-  --accent-secondary: #db2777;
-  --accent-tertiary: #6366f1;
-  --accent-gradient: linear-gradient(135deg, #7c3aed 0%, #db2777 60%, #6366f1 100%);
-  --accent-gradient-hover: linear-gradient(135deg, #6366f1 0%, #db2777 50%, #7c3aed 100%);
-  --accent-soft: rgba(124, 58, 237, 0.09);
-  --border-glow: rgba(124, 58, 237, 0.28);
-  --shadow-glow: 0 8px 28px rgba(124, 58, 237, 0.2);
-  --hero-glow-1: rgba(124, 58, 237, 0.12);
-  --hero-glow-2: rgba(219, 39, 119, 0.1);
-  --hero-glow-3: rgba(99, 102, 241, 0.08);
-}
-
-/* 3. Emerald Mint */
-[data-theme='dark'][data-palette='emerald'] {
-  --bg-primary: #07110e;
-  --bg-secondary: #0d1b17;
-  --bg-tertiary: #142621;
-  --bg-glass: rgba(13, 27, 23, 0.74);
-  --accent-primary: #34d399;
-  --accent-secondary: #22d3ee;
-  --accent-tertiary: #10b981;
-  --accent-gradient: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-  --accent-gradient-hover: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);
-  --accent-soft: rgba(52, 211, 153, 0.12);
-  --border-glow: rgba(52, 211, 153, 0.34);
-  --shadow-glow: 0 0 32px rgba(16, 185, 129, 0.26);
-  --hero-glow-1: rgba(16, 185, 129, 0.18);
-  --hero-glow-2: rgba(6, 182, 212, 0.14);
-  --hero-glow-3: rgba(52, 211, 153, 0.1);
-}
-
-[data-theme='light'][data-palette='emerald'] {
-  --bg-primary: #f4fbf8;
-  --bg-secondary: #ffffff;
-  --bg-tertiary: #e6f6ef;
-  --bg-glass: rgba(255, 255, 255, 0.84);
-  --accent-primary: #059669;
-  --accent-secondary: #0891b2;
-  --accent-tertiary: #0d9488;
-  --accent-gradient: linear-gradient(135deg, #059669 0%, #0891b2 100%);
-  --accent-gradient-hover: linear-gradient(135deg, #0891b2 0%, #059669 100%);
-  --accent-soft: rgba(5, 150, 105, 0.09);
-  --border-glow: rgba(5, 150, 105, 0.28);
-  --shadow-glow: 0 8px 28px rgba(5, 150, 105, 0.2);
-  --hero-glow-1: rgba(5, 150, 105, 0.12);
-  --hero-glow-2: rgba(8, 145, 178, 0.1);
-  --hero-glow-3: rgba(13, 148, 136, 0.08);
-}
-
-/* 4. Sunset Amber */
-[data-theme='dark'][data-palette='amber'] {
+/* --- SUNSET AMBER THEME (DAY & DARK MODES) --- */
+[data-theme='dark'] {
   --bg-primary: #120c08;
   --bg-secondary: #1b130e;
   --bg-tertiary: #261b14;
@@ -191,7 +95,7 @@
   --hero-glow-3: rgba(249, 115, 22, 0.1);
 }
 
-[data-theme='light'][data-palette='amber'] {
+[data-theme='light'] {
   --bg-primary: #fffaf5;
   --bg-secondary: #ffffff;
   --bg-tertiary: #fef1e4;

@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import BrandLogo from '../components/BrandLogo';
+import DottedWave from '../components/DottedWave';
 import './Home.css';
 
 export default function Home({ setCurrentPage }) {
   const [typedText, setTypedText] = useState('');
+  const showcaseCardRef = useRef(null);
   const fullText = 'Engineering Next-Gen Digital Solutions';
 
   useEffect(() => {
@@ -83,21 +85,29 @@ export default function Home({ setCurrentPage }) {
       {/* Hero Section */}
       <section className="hero-section">
         <div className="hero-grid-bg" aria-hidden="true" />
+        <div className="hero-wave-backdrop" aria-hidden="true">
+          <DottedWave cardRef={showcaseCardRef} />
+        </div>
         <div className="glow-bg" style={{ top: '8%', left: '10%', width: '420px', height: '420px', backgroundColor: 'var(--hero-glow-1)' }} />
         <div className="glow-bg" style={{ bottom: '12%', right: '8%', width: '380px', height: '380px', backgroundColor: 'var(--hero-glow-2)' }} />
         <div className="glow-bg" style={{ top: '42%', right: '32%', width: '280px', height: '280px', backgroundColor: 'var(--hero-glow-3)' }} />
 
         <div className="container hero-container">
           <div className="hero-layout">
-            <div className="hero-content animate-slide-up">
+            <div className="hero-content">
               <span className="accent-badge">
                 <span className="pulse-dot" />
                 Pune HQ • Global IT Consulting
               </span>
               <h1 className="hero-title">
                 RJ-TechWorks <br />
-                <span className="gradient-text">{typedText}</span>
-                <span className="cursor-blink">|</span>
+                <span className="hero-typed-wrap">
+                  <span className="hero-typed-ghost" aria-hidden="true">{fullText}|</span>
+                  <span className="hero-typed-live">
+                    <span className="gradient-text">{typedText}</span>
+                    <span className="cursor-blink">|</span>
+                  </span>
+                </span>
               </h1>
               <p className="hero-description">
                 Based in Pradhikaran Nigdi, Pune, we architect, engineer, and deploy high-performance custom software, SaaS products, cloud infrastructure, and AI automation for domestic and international clients.
@@ -112,7 +122,7 @@ export default function Home({ setCurrentPage }) {
                 </button>
               </div>
 
-              <div className="hero-metrics grid grid-3 stagger-grid">
+              <div className="hero-metrics grid grid-3">
                 <div className="metric-card glass-card">
                   <h3>99.9%</h3>
                   <p>SLA & Cloud Uptime</p>
@@ -129,8 +139,8 @@ export default function Home({ setCurrentPage }) {
             </div>
 
             {/* Interactive Visual Panel */}
-            <div className="hero-visual animate-scale-in">
-              <div className="hero-showcase-card glass-card animate-float">
+            <div className="hero-visual">
+              <div ref={showcaseCardRef} className="hero-showcase-card glass-card">
                 <div className="showcase-top">
                   <BrandLogo size={32} />
                   <span className="status-pill">

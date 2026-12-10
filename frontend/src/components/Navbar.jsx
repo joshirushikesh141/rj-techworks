@@ -1,21 +1,11 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import BrandLogo from './BrandLogo';
 import './Navbar.css';
-
-const PALETTES = [
-  { id: 'ocean', label: 'Ocean Cyan', colors: ['#00f2fe', '#4facfe'] },
-  { id: 'violet', label: 'Royal Violet', colors: ['#a855f7', '#ec4899'] },
-  { id: 'emerald', label: 'Emerald Mint', colors: ['#10b981', '#06b6d4'] },
-  { id: 'amber', label: 'Sunset Amber', colors: ['#f59e0b', '#f43f5e'] }
-];
 
 export default function Navbar({ currentPage, setCurrentPage }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
-  const [theme, setTheme] = useState('dark');
-  const [palette, setPalette] = useState('amber');
-  const paletteRef = useRef(null);
+  const [theme, setTheme] = useState('light');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,22 +16,10 @@ export default function Navbar({ currentPage, setCurrentPage }) {
   }, []);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    const savedPalette = localStorage.getItem('color-palette') || 'amber';
+    const savedTheme = localStorage.getItem('theme') || 'light';
     setTheme(savedTheme);
-    setPalette(savedPalette);
     document.documentElement.setAttribute('data-theme', savedTheme);
-    document.documentElement.setAttribute('data-palette', savedPalette);
-  }, []);
-
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (paletteRef.current && !paletteRef.current.contains(e.target)) {
-        setIsPaletteOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.documentElement.setAttribute('data-palette', 'amber');
   }, []);
 
   const toggleTheme = () => {
@@ -49,13 +27,6 @@ export default function Navbar({ currentPage, setCurrentPage }) {
     setTheme(newTheme);
     localStorage.setItem('theme', newTheme);
     document.documentElement.setAttribute('data-theme', newTheme);
-  };
-
-  const selectPalette = (paletteId) => {
-    setPalette(paletteId);
-    localStorage.setItem('color-palette', paletteId);
-    document.documentElement.setAttribute('data-palette', paletteId);
-    setIsPaletteOpen(false);
   };
 
   const navLinks = [
@@ -74,8 +45,6 @@ export default function Navbar({ currentPage, setCurrentPage }) {
     setIsMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
-  const activePaletteObj = PALETTES.find((p) => p.id === palette) || PALETTES[0];
 
   return (
     <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
@@ -99,48 +68,8 @@ export default function Navbar({ currentPage, setCurrentPage }) {
           ))}
         </ul>
 
-        {/* Theme, Color Palette & CTA Area */}
+        {/* Theme & CTA Area */}
         <div className="nav-actions">
-          {/* Color Combination Picker */}
-          <div className="palette-switcher" ref={paletteRef}>
-            <button
-              className="palette-toggle-btn"
-              onClick={() => setIsPaletteOpen(!isPaletteOpen)}
-              aria-label="Choose color combination"
-              title="Switch Color Theme"
-            >
-              <span
-                className="palette-swatch"
-                style={{
-                  background: `linear-gradient(135deg, ${activePaletteObj.colors[0]}, ${activePaletteObj.colors[1]})`
-                }}
-              />
-            </button>
-
-            {isPaletteOpen && (
-              <div className="palette-dropdown glass-card">
-                <div className="palette-dropdown-title">Color Theme</div>
-                <div className="palette-options">
-                  {PALETTES.map((p) => (
-                    <button
-                      key={p.id}
-                      className={`palette-option ${palette === p.id ? 'selected' : ''}`}
-                      onClick={() => selectPalette(p.id)}
-                    >
-                      <span
-                        className="palette-swatch"
-                        style={{
-                          background: `linear-gradient(135deg, ${p.colors[0]}, ${p.colors[1]})`
-                        }}
-                      />
-                      <span>{p.label}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
           {/* Day / Dark Mode Toggle */}
           <button
             className="theme-toggle"
@@ -203,27 +132,6 @@ export default function Navbar({ currentPage, setCurrentPage }) {
             </button>
           </li>
         </ul>
-
-        <div className="mobile-palette-section">
-          <div className="palette-dropdown-title">Color Combination</div>
-          <div className="mobile-palette-row">
-            {PALETTES.map((p) => (
-              <button
-                key={p.id}
-                className={`mobile-palette-chip ${palette === p.id ? 'selected' : ''}`}
-                onClick={() => selectPalette(p.id)}
-                title={p.label}
-              >
-                <span
-                  className="palette-swatch"
-                  style={{
-                    background: `linear-gradient(135deg, ${p.colors[0]}, ${p.colors[1]})`
-                  }}
-                />
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
     </nav>
   );
