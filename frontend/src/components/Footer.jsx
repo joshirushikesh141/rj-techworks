@@ -69,14 +69,6 @@ export default function Footer({ setCurrentPage }) {
             Pune 411044, Maharashtra,<br />
             India
           </p>
-          <div className="footer-contact-info">
-            <p>
-              <strong>Email:</strong> info@rjtechworks.com
-            </p>
-            <p>
-              <strong>Phone:</strong> +91 20 6600 9900
-            </p>
-          </div>
         </div>
 
         {/* Newsletter Column */}
