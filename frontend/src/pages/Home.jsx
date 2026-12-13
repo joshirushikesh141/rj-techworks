@@ -20,9 +20,11 @@ export default function Home({ setCurrentPage }) {
     return () => clearInterval(interval);
   }, []);
 
-  const handleCTA = (pageId) => {
-    setCurrentPage(pageId);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleCTA = (pageId, sectionId = null) => {
+    setCurrentPage(pageId, sectionId);
+    if (!sectionId) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const servicesPreview = [
@@ -442,7 +444,7 @@ export default function Home({ setCurrentPage }) {
           <p className="cta-desc">
             Connect with our Pune engineering team to discuss custom software, cloud migration, or building a scalable SaaS product.
           </p>
-          <button className="btn btn-primary btn-lg" onClick={() => handleCTA('contact')}>
+          <button className="btn btn-primary btn-lg" onClick={() => handleCTA('contact', 'send-message')}>
             Launch Your Project
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </button>

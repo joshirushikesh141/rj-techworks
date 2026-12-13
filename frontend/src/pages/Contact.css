@@ -96,6 +96,10 @@
 }
 
 /* Form Panel Styles */
+.contact-form-panel {
+  scroll-margin-top: 96px;
+}
+
 .form-subtitle {
   color: var(--text-secondary);
   font-size: 0.9rem;

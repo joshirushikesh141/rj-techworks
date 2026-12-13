@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { sendFormEmail } from '../utils/sendFormEmail';
 import './Contact.css';
 
@@ -28,7 +28,9 @@ function validateField(name, value) {
   }
 }
 
-export default function Contact() {
+export default function Contact({ scrollTarget, onScrolled }) {
+  const formPanelRef = useRef(null);
+  const nameInputRef = useRef(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -42,6 +44,16 @@ export default function Contact() {
     success: null,
     error: null
   });
+
+  useEffect(() => {
+    if (scrollTarget !== 'send-message') return;
+    const timer = setTimeout(() => {
+      formPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      nameInputRef.current?.focus({ preventScroll: true });
+      onScrolled?.();
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [scrollTarget, onScrolled]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -168,7 +180,7 @@ export default function Contact() {
             </div>
 
             {/* Form Column */}
-            <div className="contact-form-panel glass-card">
+            <div id="send-message" ref={formPanelRef} className="contact-form-panel glass-card">
               <h2>Send a Message</h2>
               <p className="form-subtitle">Fill in the fields below, and our business consulting team will reply within 24 hours.</p>
 
@@ -179,6 +191,7 @@ export default function Contact() {
                 <div className="form-group">
                   <label className="form-label" htmlFor="name">Your Name *</label>
                   <input
+                    ref={nameInputRef}
                     type="text"
                     id="name"
                     name="name"
@@ -215,6 +228,7 @@ export default function Contact() {
                 <div className="form-group">
                   <label className="form-label" htmlFor="subject">Subject *</label>
                   <input
+                    ref={nameInputRef}
                     type="text"
                     id="subject"
                     name="subject"

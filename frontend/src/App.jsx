@@ -39,6 +39,7 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState(getPageFromHash);
   const [showExitModal, setShowExitModal] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
+  const [scrollTarget, setScrollTarget] = useState(null);
 
   const currentPageRef = useRef(currentPage);
   const isExitingRef = useRef(false);
@@ -121,16 +122,21 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [showExitModal]);
 
-  const navigateTo = useCallback((pageId) => {
+  const navigateTo = useCallback((pageId, sectionId = null) => {
     const target = VALID_PAGES.has(pageId) ? pageId : 'home';
 
     if (target === currentPageRef.current) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (sectionId) {
+        setScrollTarget(sectionId);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       return;
     }
 
     if (target === 'home') {
       if (currentPageRef.current !== 'home') {
+        setScrollTarget(null);
         window.history.back();
       }
       return;
@@ -142,8 +148,11 @@ export default function App() {
 
     currentPageRef.current = target;
     setCurrentPage(target);
+    setScrollTarget(sectionId);
     setShowExitModal(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!sectionId) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }, []);
 
   const handleStayOnSite = () => {
@@ -185,7 +194,7 @@ export default function App() {
       case 'careers':
         return <Careers />;
       case 'contact':
-        return <Contact />;
+        return <Contact scrollTarget={scrollTarget} onScrolled={() => setScrollTarget(null)} />;
       default:
         return <Home setCurrentPage={navigateTo} />;
     }

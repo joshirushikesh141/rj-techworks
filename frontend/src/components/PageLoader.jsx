@@ -20,7 +20,7 @@ export default function PageLoader({ onFinish }) {
       };
     }
 
-    const duration = 1100;
+    const duration = 3100;
     const start = performance.now();
     let rafId;
     let exitTimer;
