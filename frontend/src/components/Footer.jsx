@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import BrandLogo from './BrandLogo';
+import { sendFormEmail } from '../utils/sendFormEmail';
 import './Footer.css';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -38,24 +39,15 @@ export default function Footer({ setCurrentPage }) {
     setStatus({ loading: true, success: '', error: '' });
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/rushikeshdevidasjoshi@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({
-          subscriber_email: trimmed,
-          email: trimmed,
-          _replyto: trimmed,
-          _subject: 'RJ-TechWorks Newsletter Subscription',
-          message: `New newsletter subscription from ${trimmed}`,
-          _template: 'table'
-        })
+      const result = await sendFormEmail({
+        subscriber_email: trimmed,
+        email: trimmed,
+        _replyto: trimmed,
+        _subject: 'RJ-TechWorks Newsletter Subscription',
+        message: `New newsletter subscription from ${trimmed}`
       });
 
-      const data = await response.json().catch(() => ({}));
-      if (response.ok && (data.success === 'true' || data.success === true)) {
+      if (result.ok) {
         setStatus({ loading: false, success: 'Thank you for subscribing!', error: '' });
         setEmail('');
         setTimeout(() => setStatus((prev) => ({ ...prev, success: '' })), 5000);
@@ -63,7 +55,7 @@ export default function Footer({ setCurrentPage }) {
         setStatus({
           loading: false,
           success: '',
-          error: data.message || 'Unable to subscribe right now. Please try again.'
+          error: result.message
         });
       }
     } catch {

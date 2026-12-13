@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { sendFormEmail } from '../utils/sendFormEmail';
 import './Careers.css';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -137,26 +138,17 @@ export default function Careers() {
     setStatus({ success: null, error: null, loading: true });
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/rushikeshdevidasjoshi@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({
-          role: selectedJob.title,
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          _replyto: formData.email.trim(),
-          experience_years: formData.expYears.trim(),
-          notes: formData.notes.trim() || 'N/A',
-          _subject: `RJ-TechWorks Career Application: ${selectedJob.title}`,
-          _template: 'table'
-        })
+      const result = await sendFormEmail({
+        role: selectedJob.title,
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        _replyto: formData.email.trim(),
+        experience_years: formData.expYears.trim(),
+        notes: formData.notes.trim() || 'N/A',
+        _subject: `RJ-TechWorks Career Application: ${selectedJob.title}`
       });
 
-      const data = await response.json().catch(() => ({}));
-      if (response.ok && (data.success === 'true' || data.success === true)) {
+      if (result.ok) {
         const appId = `APP-${Math.floor(100000 + Math.random() * 900000)}`;
         setStatus({
           success: `Application received for ${selectedJob.title}! Tracking ID: ${appId}. Our Pune HR team will reach out via email.`,
@@ -169,7 +161,7 @@ export default function Careers() {
       } else {
         setStatus({
           success: null,
-          error: data.message || 'Unable to submit application right now. Please try again in a moment.',
+          error: result.message,
           loading: false
         });
       }

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { sendFormEmail } from '../utils/sendFormEmail';
 import './Contact.css';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -85,25 +86,16 @@ export default function Contact() {
     setStatus({ success: null, error: null, loading: true });
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/rushikeshdevidasjoshi@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          _replyto: formData.email.trim(),
-          subject: formData.subject.trim(),
-          _subject: `RJ-TechWorks Inquiry: ${formData.subject.trim()}`,
-          message: formData.message.trim(),
-          _template: 'table'
-        })
+      const result = await sendFormEmail({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        _replyto: formData.email.trim(),
+        subject: formData.subject.trim(),
+        _subject: `RJ-TechWorks Inquiry: ${formData.subject.trim()}`,
+        message: formData.message.trim()
       });
 
-      const data = await response.json().catch(() => ({}));
-      if (response.ok && (data.success === 'true' || data.success === true)) {
+      if (result.ok) {
         const refId = `REF-${Math.floor(100000 + Math.random() * 900000)}`;
         setStatus({
           success: `Thank you, ${formData.name.trim()}! Your message has been sent (Reference ID: ${refId}).`,
@@ -115,7 +107,7 @@ export default function Contact() {
       } else {
         setStatus({
           success: null,
-          error: data.message || 'Unable to send message right now. Please try again in a moment.',
+          error: result.message,
           loading: false
         });
       }
