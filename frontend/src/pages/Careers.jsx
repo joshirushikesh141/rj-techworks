@@ -63,13 +63,15 @@ export default function Careers() {
   const [selectedJob, setSelectedJob] = useState(null);
   const [formData, setFormData] = useState({ name: '', email: '', expYears: '', notes: '' });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState({ success: null, error: null, loading: false });
+  const [status, setStatus] = useState({ success: null, appId: null, error: null, loading: false });
+  const [copied, setCopied] = useState(false);
 
   const handleCloseModal = () => {
     setSelectedJob(null);
     setFormData({ name: '', email: '', expYears: '', notes: '' });
     setErrors({});
-    setStatus({ success: null, error: null, loading: false });
+    setStatus({ success: null, appId: null, error: null, loading: false });
+    setCopied(false);
   };
 
   useEffect(() => {
@@ -92,7 +94,16 @@ export default function Careers() {
     setSelectedJob(job);
     setFormData({ name: '', email: '', expYears: '', notes: '' });
     setErrors({});
-    setStatus({ success: null, error: null, loading: false });
+    setStatus({ success: null, appId: null, error: null, loading: false });
+    setCopied(false);
+  };
+
+  const handleCopyTrackingId = () => {
+    if (!status.appId) return;
+    navigator.clipboard?.writeText(status.appId).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }).catch(() => {});
   };
 
   const handleInputChange = (e) => {
@@ -151,13 +162,13 @@ export default function Careers() {
       if (result.ok) {
         const appId = `APP-${Math.floor(100000 + Math.random() * 900000)}`;
         setStatus({
-          success: `Application received for ${selectedJob.title}! Tracking ID: ${appId}. Our Pune HR team will reach out via email.`,
+          success: `Application received for ${selectedJob.title}! Our Pune HR team will reach out via email.`,
+          appId,
           error: null,
           loading: false
         });
         setFormData({ name: '', email: '', expYears: '', notes: '' });
         setErrors({});
-        setTimeout(() => handleCloseModal(), 3500);
       } else {
         setStatus({
           success: null,
@@ -188,12 +199,44 @@ export default function Careers() {
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
 
-            <span className="accent-badge">Application Form</span>
-            <h3 id="career-modal-title">Apply for {selectedJob.title}</h3>
-            <p className="modal-subtitle">Submit your details below to begin your evaluation.</p>
+            <span className="accent-badge">
+              {status.success ? 'Application Submitted' : 'Application Form'}
+            </span>
+            <h3 id="career-modal-title">
+              {status.success ? `Thank You for Applying` : `Apply for ${selectedJob.title}`}
+            </h3>
+            <p className="modal-subtitle">
+              {status.success
+                ? 'Please save your Application Tracking ID below for future reference.'
+                : 'Submit your details below to begin your evaluation.'}
+            </p>
 
+            {status.success ? (
+              <div className="career-success-panel" role="status">
+                <div className="success-message" style={{ marginBottom: '1rem' }}>
+                  {status.success}
+                </div>
+                {status.appId && (
+                  <div className="tracking-id-box">
+                    <span className="tracking-label">Application Tracking ID</span>
+                    <div className="tracking-value-row">
+                      <strong className="tracking-code">{status.appId}</strong>
+                      <button
+                        type="button"
+                        className="btn btn-secondary copy-id-btn"
+                        onClick={handleCopyTrackingId}
+                      >
+                        {copied ? 'Copied!' : 'Copy ID'}
+                      </button>
+                    </div>
+                  </div>
+                )}
+                <button type="button" className="btn btn-primary w-100" onClick={handleCloseModal}>
+                  Done
+                </button>
+              </div>
+            ) : (
             <form onSubmit={handleSubmit} className="modal-form" noValidate>
-              {status.success && <div className="success-message" role="status">{status.success}</div>}
               {status.error && <div className="error-message" role="alert">{status.error}</div>}
 
               <div className="form-group">
@@ -269,6 +312,7 @@ export default function Careers() {
                 {status.loading ? 'Submitting Application...' : 'Submit Application'}
               </button>
             </form>
+            )}
           </div>
         </div>,
         document.body
