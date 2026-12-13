@@ -2,16 +2,76 @@ import React, { useState } from 'react';
 import BrandLogo from './BrandLogo';
 import './Footer.css';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 export default function Footer({ setCurrentPage }) {
   const [email, setEmail] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState({ loading: false, success: '', error: '' });
 
-  const handleNewsletterSubmit = (e) => {
+  const handleEmailChange = (e) => {
+    const val = e.target.value;
+    setEmail(val);
+    if (status.error) {
+      const trimmed = val.trim();
+      if (!trimmed) {
+        setStatus((prev) => ({ ...prev, error: 'Please enter your email address.' }));
+      } else if (!EMAIL_REGEX.test(trimmed)) {
+        setStatus((prev) => ({ ...prev, error: 'Please enter a valid email address.' }));
+      } else {
+        setStatus((prev) => ({ ...prev, error: '' }));
+      }
+    }
+  };
+
+  const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
-    if (email.trim() && email.includes('@')) {
-      setSubmitted(true);
-      setEmail('');
-      setTimeout(() => setSubmitted(false), 5000);
+    const trimmed = email.trim();
+    if (!trimmed) {
+      setStatus({ loading: false, success: '', error: 'Please enter your email address.' });
+      return;
+    }
+    if (!EMAIL_REGEX.test(trimmed)) {
+      setStatus({ loading: false, success: '', error: 'Please enter a valid email address (e.g., you@company.com).' });
+      return;
+    }
+
+    setStatus({ loading: true, success: '', error: '' });
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/rushikeshdevidasjoshi@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          subscriber_email: trimmed,
+          email: trimmed,
+          _replyto: trimmed,
+          _subject: 'RJ-TechWorks Newsletter Subscription',
+          message: `New newsletter subscription from ${trimmed}`,
+          _template: 'table'
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && (data.success === 'true' || data.success === true)) {
+        setStatus({ loading: false, success: 'Thank you for subscribing!', error: '' });
+        setEmail('');
+        setTimeout(() => setStatus((prev) => ({ ...prev, success: '' })), 5000);
+      } else {
+        setStatus({
+          loading: false,
+          success: '',
+          error: data.message || 'Unable to subscribe right now. Please try again.'
+        });
+      }
+    } catch {
+      setStatus({
+        loading: false,
+        success: '',
+        error: 'Network error while subscribing. Please check your connection.'
+      });
     }
   };
 
@@ -75,20 +135,24 @@ export default function Footer({ setCurrentPage }) {
         <div className="footer-col newsletter-col">
           <h3>Stay Updated</h3>
           <p className="newsletter-text">Subscribe to our newsletter to receive technical insights and corporate news.</p>
-          <form className="footer-newsletter-form" onSubmit={handleNewsletterSubmit}>
+          <form className="footer-newsletter-form" onSubmit={handleNewsletterSubmit} noValidate>
             <input
               type="email"
               placeholder="Enter your email"
-              className="newsletter-input"
+              className={`newsletter-input ${status.error ? 'input-error' : ''}`}
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
+              onChange={handleEmailChange}
+              disabled={status.loading}
+              aria-label="Newsletter email address"
+              aria-invalid={Boolean(status.error)}
+              aria-describedby={status.error ? 'newsletter-error' : undefined}
             />
-            <button type="submit" className="btn btn-primary newsletter-btn">
-              Subscribe
+            <button type="submit" className="btn btn-primary newsletter-btn" disabled={status.loading}>
+              {status.loading ? 'Subscribing...' : 'Subscribe'}
             </button>
           </form>
-          {submitted && <div className="success-text">Thank you for subscribing.</div>}
+          {status.error && <div id="newsletter-error" className="error-text" role="alert">{status.error}</div>}
+          {status.success && <div className="success-text" role="status">{status.success}</div>}
         </div>
       </div>
 
