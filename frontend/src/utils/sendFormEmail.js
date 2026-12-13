@@ -1,4 +1,4 @@
-const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/rushikeshdevidasjoshi@gmail.com';
+const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/40183c7567504bf0b16cfcd70222ad31';
 const FAST_UI_TIMEOUT_MS = 1500;
 
 /**
