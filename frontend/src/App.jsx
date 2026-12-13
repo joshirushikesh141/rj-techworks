@@ -40,6 +40,7 @@ export default function App() {
 
   const currentPageRef = useRef(currentPage);
   const isExitingRef = useRef(false);
+  const gestureArmedRef = useRef(false);
 
   useEffect(() => {
     currentPageRef.current = currentPage;
@@ -51,12 +52,38 @@ export default function App() {
     const baseUrl = getBaseUrl();
     const initialPage = getPageFromHash();
 
-    window.history.replaceState({ page: 'home', root: true }, '', baseUrl);
-    window.history.pushState({ page: 'home', guard: true }, '', baseUrl);
+    const armHomeGuard = () => {
+      const state = window.history.state;
+      if (state?.guard || state?.page && state.page !== 'home') return;
+      window.history.replaceState({ page: 'home', root: true }, '', baseUrl);
+      window.history.pushState({ page: 'home', guard: true }, '', baseUrl);
+    };
 
-    if (initialPage !== 'home') {
+    if (initialPage === 'home') {
+      armHomeGuard();
+    } else if (!window.history.state?.page) {
+      window.history.replaceState({ page: 'home', root: true }, '', baseUrl);
+      window.history.pushState({ page: 'home', guard: true }, '', baseUrl);
       window.history.pushState({ page: initialPage }, '', `#${initialPage}`);
     }
+
+    // Modern browsers (Chrome/Edge/Safari) may skip pushState entries created before
+    // any user gesture. Re-arm on the first real interaction while on Home.
+    const handleFirstGesture = () => {
+      if (gestureArmedRef.current) return;
+      gestureArmedRef.current = true;
+      if (currentPageRef.current === 'home' && !window.history.state?.guard) {
+        armHomeGuard();
+      } else if (currentPageRef.current === 'home' && window.history.state?.guard) {
+        // Refresh guard under active user gesture so Chromium won't mark it skippable
+        window.history.replaceState({ page: 'home', guard: true, activated: true }, '', baseUrl);
+      }
+      window.removeEventListener('pointerdown', handleFirstGesture);
+      window.removeEventListener('keydown', handleFirstGesture);
+    };
+
+    window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+    window.addEventListener('keydown', handleFirstGesture, { passive: true });
 
     const handlePopState = () => {
       if (isExitingRef.current) return;
@@ -75,7 +102,11 @@ export default function App() {
     };
 
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('pointerdown', handleFirstGesture);
+      window.removeEventListener('keydown', handleFirstGesture);
+    };
   }, []);
 
   // Close exit modal on Escape key
@@ -90,7 +121,6 @@ export default function App() {
 
   const navigateTo = useCallback((pageId) => {
     const target = VALID_PAGES.has(pageId) ? pageId : 'home';
-    const baseUrl = getBaseUrl();
 
     if (target === currentPageRef.current) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
