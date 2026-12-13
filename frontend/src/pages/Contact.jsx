@@ -20,20 +20,56 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.subject || !formData.message) {
       setStatus({ success: null, error: 'Please fill in all fields.', loading: false });
       return;
     }
 
-    const refId = `REF-${Math.floor(100000 + Math.random() * 900000)}`;
-    setStatus({
-      success: `Thank you, ${formData.name}! Your inquiry has been received (Reference ID: ${refId}).`,
-      error: null,
-      loading: false
-    });
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    setStatus({ success: null, error: null, loading: true });
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/joshirushikesh141@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          _replyto: formData.email,
+          subject: formData.subject,
+          _subject: `RJ-TechWorks Inquiry: ${formData.subject}`,
+          message: formData.message,
+          _template: 'table'
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && (data.success === 'true' || data.success === true)) {
+        const refId = `REF-${Math.floor(100000 + Math.random() * 900000)}`;
+        setStatus({
+          success: `Thank you, ${formData.name}! Your message has been sent (Reference ID: ${refId}).`,
+          error: null,
+          loading: false
+        });
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        setStatus({
+          success: null,
+          error: data.message || 'Unable to send message right now. Please try again in a moment.',
+          loading: false
+        });
+      }
+    } catch {
+      setStatus({
+        success: null,
+        error: 'Network error while sending message. Please check your connection and try again.',
+        loading: false
+      });
+    }
   };
 
   return (
@@ -80,7 +116,7 @@ export default function Contact() {
               {/* Map Canvas Mock */}
               <div className="map-mock-canvas">
                 <span className="map-accent">Pradhikaran Nigdi, Pune 411044</span>
-                <p>Level 3, D Block, GPRA Quarters • Lat: 18.6517° N, Lon: 73.7684° E</p>
+                <p>Level 3, D Block, GPRA Quarters</p>
               </div>
             </div>
 
