@@ -233,7 +233,6 @@ export default function Contact({ scrollTarget, onScrolled }) {
                 <div className="form-group">
                   <label className="form-label" htmlFor="subject">Subject *</label>
                   <input
-                    ref={nameInputRef}
                     type="text"
                     id="subject"
                     name="subject"
