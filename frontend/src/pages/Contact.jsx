@@ -47,11 +47,16 @@ export default function Contact({ scrollTarget, onScrolled }) {
 
   useEffect(() => {
     if (scrollTarget !== 'send-message') return;
+    window.scrollTo(0, 0);
     const timer = setTimeout(() => {
       formPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      nameInputRef.current?.focus({ preventScroll: true });
+      if (window.innerWidth >= 768) {
+        setTimeout(() => {
+          nameInputRef.current?.focus({ preventScroll: true });
+        }, 350);
+      }
       onScrolled?.();
-    }, 60);
+    }, 120);
     return () => clearTimeout(timer);
   }, [scrollTarget, onScrolled]);
 
