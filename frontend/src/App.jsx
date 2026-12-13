@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import PageLoader from './components/PageLoader';
 import './App.css';
 
 // Page Imports
@@ -37,6 +38,7 @@ const getPageFromHash = () => {
 export default function App() {
   const [currentPage, setCurrentPage] = useState(getPageFromHash);
   const [showExitModal, setShowExitModal] = useState(false);
+  const [showLoader, setShowLoader] = useState(true);
 
   const currentPageRef = useRef(currentPage);
   const isExitingRef = useRef(false);
@@ -160,6 +162,10 @@ export default function App() {
     }
   };
 
+  const handleLoaderFinish = useCallback(() => {
+    setShowLoader(false);
+  }, []);
+
   const renderPage = () => {
     switch (currentPage) {
       case 'home':
@@ -187,6 +193,8 @@ export default function App() {
 
   return (
     <div className="app-wrapper">
+      {showLoader && <PageLoader onFinish={handleLoaderFinish} />}
+
       {/* Sticky Global Navigation */}
       <Navbar currentPage={currentPage} setCurrentPage={navigateTo} />
 
