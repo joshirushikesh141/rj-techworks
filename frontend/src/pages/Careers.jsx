@@ -1,5 +1,32 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import './Careers.css';
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function validateCareerField(name, value) {
+  const trimmed = String(value ?? '').trim();
+  switch (name) {
+    case 'name':
+      if (!trimmed) return 'Please enter your full name.';
+      if (trimmed.length < 2) return 'Name must be at least 2 characters.';
+      return '';
+    case 'email':
+      if (!trimmed) return 'Please enter your email address.';
+      if (!EMAIL_REGEX.test(trimmed)) return 'Please enter a valid email address (e.g., name@company.com).';
+      return '';
+    case 'expYears': {
+      if (!trimmed) return 'Please enter your years of experience.';
+      const num = Number(trimmed);
+      if (Number.isNaN(num) || num < 0 || num > 40) {
+        return 'Experience must be a number between 0 and 40 years.';
+      }
+      return '';
+    }
+    default:
+      return '';
+  }
+}
 
 export default function Careers() {
   const jobs = [
@@ -34,39 +61,227 @@ export default function Careers() {
 
   const [selectedJob, setSelectedJob] = useState(null);
   const [formData, setFormData] = useState({ name: '', email: '', expYears: '', notes: '' });
+  const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ success: null, error: null, loading: false });
-
-  const handleApplyClick = (job) => {
-    setSelectedJob(job);
-    setStatus({ success: null, error: null, loading: false });
-  };
 
   const handleCloseModal = () => {
     setSelectedJob(null);
     setFormData({ name: '', email: '', expYears: '', notes: '' });
+    setErrors({});
+    setStatus({ success: null, error: null, loading: false });
+  };
+
+  useEffect(() => {
+    if (!selectedJob) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') handleCloseModal();
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedJob]);
+
+  const handleApplyClick = (job) => {
+    setSelectedJob(job);
+    setFormData({ name: '', email: '', expYears: '', notes: '' });
+    setErrors({});
+    setStatus({ success: null, error: null, loading: false });
   };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: validateCareerField(name, value) }));
+    }
+    if (status.error) {
+      setStatus((prev) => ({ ...prev, error: null }));
+    }
   };
 
-  const handleSubmit = (e) => {
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+    const err = validateCareerField(name, value);
+    if (err) {
+      setErrors((prev) => ({ ...prev, [name]: err }));
+    }
+  };
+
+  const validateAll = () => {
+    const nextErrors = {};
+    ['name', 'email', 'expYears'].forEach((key) => {
+      const err = validateCareerField(key, formData[key]);
+      if (err) nextErrors[key] = err;
+    });
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.expYears) {
-      setStatus({ success: null, error: 'Please fill in all required fields.', loading: false });
+    if (!validateAll()) {
+      setStatus({
+        success: null,
+        error: 'Please fix the highlighted fields before submitting.',
+        loading: false
+      });
       return;
     }
 
-    const appId = `APP-${Math.floor(100000 + Math.random() * 900000)}`;
-    setStatus({
-      success: `Application received for ${selectedJob.title}! Tracking ID: ${appId}. Our Pune HR team will reach out via email.`,
-      error: null,
-      loading: false
-    });
-    setFormData({ name: '', email: '', expYears: '', notes: '' });
-    setTimeout(() => handleCloseModal(), 4000);
+    setStatus({ success: null, error: null, loading: true });
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/rushikeshdevidasjoshi@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          role: selectedJob.title,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          _replyto: formData.email.trim(),
+          experience_years: formData.expYears.trim(),
+          notes: formData.notes.trim() || 'N/A',
+          _subject: `RJ-TechWorks Career Application: ${selectedJob.title}`,
+          _template: 'table'
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && (data.success === 'true' || data.success === true)) {
+        const appId = `APP-${Math.floor(100000 + Math.random() * 900000)}`;
+        setStatus({
+          success: `Application received for ${selectedJob.title}! Tracking ID: ${appId}. Our Pune HR team will reach out via email.`,
+          error: null,
+          loading: false
+        });
+        setFormData({ name: '', email: '', expYears: '', notes: '' });
+        setErrors({});
+        setTimeout(() => handleCloseModal(), 3500);
+      } else {
+        setStatus({
+          success: null,
+          error: data.message || 'Unable to submit application right now. Please try again in a moment.',
+          loading: false
+        });
+      }
+    } catch {
+      setStatus({
+        success: null,
+        error: 'Network error while submitting application. Please check your connection and try again.',
+        loading: false
+      });
+    }
   };
+
+  const modal = selectedJob
+    ? createPortal(
+        <div
+          className="modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="career-modal-title"
+          onClick={handleCloseModal}
+        >
+          <div className="modal-content glass-card" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="close-modal-btn" onClick={handleCloseModal} aria-label="Close modal">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+
+            <span className="accent-badge">Application Form</span>
+            <h3 id="career-modal-title">Apply for {selectedJob.title}</h3>
+            <p className="modal-subtitle">Submit your details below to begin your evaluation.</p>
+
+            <form onSubmit={handleSubmit} className="modal-form" noValidate>
+              {status.success && <div className="success-message" role="status">{status.success}</div>}
+              {status.error && <div className="error-message" role="alert">{status.error}</div>}
+
+              <div className="form-group">
+                <label className="form-label" htmlFor="career-name">Full Name *</label>
+                <input
+                  type="text"
+                  id="career-name"
+                  name="name"
+                  className={`form-input ${errors.name ? 'input-error' : ''}`}
+                  value={formData.name}
+                  onChange={handleInputChange}
+                  onBlur={handleBlur}
+                  disabled={status.loading}
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'career-name-error' : undefined}
+                  placeholder="Enter your full name"
+                />
+                {errors.name && <div id="career-name-error" className="error-text">{errors.name}</div>}
+              </div>
+
+              <div className="form-group">
+                <label className="form-label" htmlFor="career-email">Email Address *</label>
+                <input
+                  type="email"
+                  id="career-email"
+                  name="email"
+                  className={`form-input ${errors.email ? 'input-error' : ''}`}
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  onBlur={handleBlur}
+                  disabled={status.loading}
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'career-email-error' : undefined}
+                  placeholder="you@example.com"
+                />
+                {errors.email && <div id="career-email-error" className="error-text">{errors.email}</div>}
+              </div>
+
+              <div className="form-group">
+                <label className="form-label" htmlFor="career-expYears">Years of Relevant Experience *</label>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  id="career-expYears"
+                  name="expYears"
+                  className={`form-input ${errors.expYears ? 'input-error' : ''}`}
+                  value={formData.expYears}
+                  onChange={handleInputChange}
+                  onBlur={handleBlur}
+                  disabled={status.loading}
+                  aria-invalid={Boolean(errors.expYears)}
+                  aria-describedby={errors.expYears ? 'career-exp-error' : undefined}
+                  placeholder="e.g., 4"
+                />
+                {errors.expYears && <div id="career-exp-error" className="error-text">{errors.expYears}</div>}
+              </div>
+
+              <div className="form-group">
+                <label className="form-label" htmlFor="notes">Professional Cover Note (or Resume URL)</label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  rows="4"
+                  className="form-input"
+                  value={formData.notes}
+                  onChange={handleInputChange}
+                  disabled={status.loading}
+                  placeholder="Share a brief overview of your qualifications, or paste a link to your online resume/portfolio."
+                ></textarea>
+              </div>
+
+              <button type="submit" className="btn btn-primary w-100" disabled={status.loading}>
+                {status.loading ? 'Submitting Application...' : 'Submit Application'}
+              </button>
+            </form>
+          </div>
+        </div>,
+        document.body
+      )
+    : null;
 
   return (
     <div className="careers-page animate-slide-up">
@@ -113,87 +328,7 @@ export default function Careers() {
         </div>
       </section>
 
-      {/* Modal Application Form */}
-      {selectedJob && (
-        <div className="modal-overlay">
-          <div className="modal-content glass-card">
-            <button className="close-modal-btn" onClick={handleCloseModal} aria-label="Close modal">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-            
-            <span className="accent-badge">Application Form</span>
-            <h3>Apply for {selectedJob.title}</h3>
-            <p className="modal-subtitle">Submit your details below to begin your evaluation.</p>
-
-            <form onSubmit={handleSubmit} className="modal-form">
-              {status.success && <div className="success-message">{status.success}</div>}
-              {status.error && <div className="error-message">{status.error}</div>}
-
-              <div className="form-group">
-                <label className="form-label" htmlFor="name">Full Name *</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  className="form-input"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  required
-                  disabled={status.loading}
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label" htmlFor="email">Email Address *</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  className="form-input"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  required
-                  disabled={status.loading}
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label" htmlFor="expYears">Years of Relevant Experience *</label>
-                <input
-                  type="number"
-                  id="expYears"
-                  name="expYears"
-                  min="0"
-                  max="40"
-                  className="form-input"
-                  value={formData.expYears}
-                  onChange={handleInputChange}
-                  required
-                  disabled={status.loading}
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label" htmlFor="notes">Professional Cover Note (or Resume URL)</label>
-                <textarea
-                  id="notes"
-                  name="notes"
-                  rows="4"
-                  className="form-input"
-                  value={formData.notes}
-                  onChange={handleInputChange}
-                  disabled={status.loading}
-                  placeholder="Share a brief overview of your qualifications, or paste a link to your online resume/portfolio."
-                ></textarea>
-              </div>
-
-              <button type="submit" className="btn btn-primary w-100" disabled={status.loading}>
-                {status.loading ? 'Submitting Application...' : 'Submit Application'}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
+      {modal}
     </div>
   );
 }
