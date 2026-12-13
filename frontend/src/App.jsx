@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import './App.css';
 
 // Page Imports
 import Home from './pages/Home';
@@ -14,14 +15,125 @@ import Team from './pages/Team';
 import Careers from './pages/Careers';
 import Contact from './pages/Contact';
 
-export default function App() {
-  const [currentPage, setCurrentPage] = useState('home');
+const VALID_PAGES = new Set([
+  'home',
+  'about',
+  'services',
+  'products',
+  'technologies',
+  'industries',
+  'team',
+  'careers',
+  'contact'
+]);
 
-  // Simple state router function
+const getBaseUrl = () => window.location.pathname + window.location.search;
+
+const getPageFromHash = () => {
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+  return VALID_PAGES.has(hash) ? hash : 'home';
+};
+
+export default function App() {
+  const [currentPage, setCurrentPage] = useState(getPageFromHash);
+  const [showExitModal, setShowExitModal] = useState(false);
+
+  const currentPageRef = useRef(currentPage);
+  const isExitingRef = useRef(false);
+
+  useEffect(() => {
+    currentPageRef.current = currentPage;
+  }, [currentPage]);
+
+  // Initialize history root + guard entries so Back from any subpage returns to Home,
+  // and Back from Home triggers the exit confirmation popup.
+  useEffect(() => {
+    const baseUrl = getBaseUrl();
+    const initialPage = getPageFromHash();
+
+    window.history.replaceState({ page: 'home', root: true }, '', baseUrl);
+    window.history.pushState({ page: 'home', guard: true }, '', baseUrl);
+
+    if (initialPage !== 'home') {
+      window.history.pushState({ page: initialPage }, '', `#${initialPage}`);
+    }
+
+    const handlePopState = () => {
+      if (isExitingRef.current) return;
+
+      if (currentPageRef.current !== 'home') {
+        currentPageRef.current = 'home';
+        setCurrentPage('home');
+        setShowExitModal(false);
+        window.history.replaceState({ page: 'home', guard: true }, '', baseUrl);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        // User clicked Back while on the Home page: restore guard and show exit popup
+        window.history.pushState({ page: 'home', guard: true }, '', baseUrl);
+        setShowExitModal(true);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Close exit modal on Escape key
+  useEffect(() => {
+    if (!showExitModal) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setShowExitModal(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showExitModal]);
+
+  const navigateTo = useCallback((pageId) => {
+    const target = VALID_PAGES.has(pageId) ? pageId : 'home';
+    const baseUrl = getBaseUrl();
+
+    if (target === currentPageRef.current) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (target === 'home') {
+      if (currentPageRef.current !== 'home') {
+        window.history.back();
+      }
+      return;
+    } else if (currentPageRef.current === 'home') {
+      window.history.pushState({ page: target }, '', `#${target}`);
+    } else {
+      window.history.replaceState({ page: target }, '', `#${target}`);
+    }
+
+    currentPageRef.current = target;
+    setCurrentPage(target);
+    setShowExitModal(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleStayOnSite = () => {
+    setShowExitModal(false);
+  };
+
+  const handleConfirmExit = () => {
+    isExitingRef.current = true;
+    setShowExitModal(false);
+    // Step back past both the guard entry and the root entry
+    if (window.history.length > 2) {
+      window.history.go(-2);
+    } else {
+      window.history.back();
+      window.close();
+    }
+  };
+
   const renderPage = () => {
     switch (currentPage) {
       case 'home':
-        return <Home setCurrentPage={setCurrentPage} />;
+        return <Home setCurrentPage={navigateTo} />;
       case 'about':
         return <About />;
       case 'services':
@@ -39,25 +151,56 @@ export default function App() {
       case 'contact':
         return <Contact />;
       default:
-        return <Home setCurrentPage={setCurrentPage} />;
+        return <Home setCurrentPage={navigateTo} />;
     }
   };
 
   return (
     <div className="app-wrapper">
       {/* Sticky Global Navigation */}
-      <Navbar currentPage={currentPage} setCurrentPage={setCurrentPage} />
+      <Navbar currentPage={currentPage} setCurrentPage={navigateTo} />
 
-      {/* Main Page Area - Padding top handles the fixed navigation height */}
+      {/* Main Page Area */}
       <main style={{ minHeight: '80vh' }}>
         {renderPage()}
       </main>
 
       {/* Corporate Global Footer */}
-      <Footer setCurrentPage={setCurrentPage} />
+      <Footer setCurrentPage={navigateTo} />
 
       {/* Floating ScrollToTop helper button */}
       <ScrollToTop />
+
+      {/* Exit Website Confirmation Popup on Home Back */}
+      {showExitModal && (
+        <div
+          className="exit-modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="exit-modal-title"
+          onClick={handleStayOnSite}
+        >
+          <div className="exit-modal-card glass-card" onClick={(e) => e.stopPropagation()}>
+            <div className="exit-modal-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+            </div>
+            <h3 id="exit-modal-title">Exit Website?</h3>
+            <p>Are you sure you want to leave RJ-TechWorks?</p>
+            <div className="exit-modal-actions">
+              <button type="button" className="btn btn-secondary" onClick={handleStayOnSite}>
+                Stay on Site
+              </button>
+              <button type="button" className="btn btn-primary" onClick={handleConfirmExit}>
+                Exit Website
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
