@@ -75,8 +75,8 @@ export default function DottedWave({ cardRef }) {
       }
 
       const maxDist = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy));
-      const rings = 22;
-      const dotsPerRing = 68;
+      const rings = 32;
+      const dotsPerRing = 76;
 
       for (let r = 0; r < rings; r++) {
         const progress = r / (rings - 1);

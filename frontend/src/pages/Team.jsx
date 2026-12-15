@@ -56,7 +56,7 @@ export default function Team() {
       specialty: 'Java, Spring Boot, MySQL/Postgres'
     },
     {
-      name: 'Akshay Parve',
+      name: 'Saurabh Asalkar',
       role: 'Lead Cloud Operations Architect',
       bio: 'DevOps professional specializing in automated GitHub CI/CD pipelines, Docker containerization, and AWS load balancing setups.',
       specialty: 'Docker, Kubernetes, AWS, Git'

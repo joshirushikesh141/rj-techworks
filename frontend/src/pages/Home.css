@@ -1,3 +1,9 @@
+/* --- HERO + OVERVIEW COMBINED WAVE BAND --- */
+.hero-overview-band {
+  position: relative;
+  overflow: hidden;
+}
+
 /* --- HERO SECTION --- */
 .hero-section {
   position: relative;
@@ -5,7 +11,6 @@
   display: flex;
   align-items: center;
   padding: 7.5rem 0 4.5rem 0;
-  overflow: hidden;
 }
 
 .hero-grid-bg {
@@ -286,6 +291,11 @@
 }
 
 /* --- OVERVIEW SECTION --- */
+.overview-section {
+  position: relative;
+  z-index: 2;
+}
+
 .align-center {
   align-items: center;
 }

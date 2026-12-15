@@ -84,15 +84,18 @@ export default function Home({ setCurrentPage }) {
 
   return (
     <div className="home-page">
-      {/* Hero Section */}
-      <section className="hero-section">
-        <div className="hero-grid-bg" aria-hidden="true" />
+      {/* Hero + Overview Combined Wave Band */}
+      <div className="hero-overview-band">
         <div className="hero-wave-backdrop" aria-hidden="true">
           <DottedWave cardRef={showcaseCardRef} />
         </div>
-        <div className="glow-bg" style={{ top: '8%', left: '10%', width: '420px', height: '420px', backgroundColor: 'var(--hero-glow-1)' }} />
-        <div className="glow-bg" style={{ bottom: '12%', right: '8%', width: '380px', height: '380px', backgroundColor: 'var(--hero-glow-2)' }} />
-        <div className="glow-bg" style={{ top: '42%', right: '32%', width: '280px', height: '280px', backgroundColor: 'var(--hero-glow-3)' }} />
+
+        {/* Hero Section */}
+        <section className="hero-section">
+          <div className="hero-grid-bg" aria-hidden="true" />
+          <div className="glow-bg" style={{ top: '8%', left: '10%', width: '420px', height: '420px', backgroundColor: 'var(--hero-glow-1)' }} />
+          <div className="glow-bg" style={{ bottom: '12%', right: '8%', width: '380px', height: '380px', backgroundColor: 'var(--hero-glow-2)' }} />
+          <div className="glow-bg" style={{ top: '42%', right: '32%', width: '280px', height: '280px', backgroundColor: 'var(--hero-glow-3)' }} />
 
         <div className="container hero-container">
           <div className="hero-layout">
@@ -212,6 +215,7 @@ export default function Home({ setCurrentPage }) {
           </div>
         </div>
       </section>
+      </div>
 
       {/* Services Summary Grid */}
       <section className="services-section section-padding" style={{ backgroundColor: 'var(--bg-secondary)' }}>
