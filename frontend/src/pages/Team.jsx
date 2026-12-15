@@ -1,6 +1,37 @@
 import React from 'react';
 import './Team.css';
 
+function TeamSection({ badge, title, members, columns = 2, altBg = false }) {
+  return (
+    <section
+      className="team-section-block section-padding"
+      style={altBg ? { backgroundColor: 'var(--bg-secondary)' } : undefined}
+    >
+      <div className="container">
+        <div className="section-title">
+          <span className="accent-badge">{badge}</span>
+          <h2>{title}</h2>
+        </div>
+
+        <div className={`grid grid-${columns} stagger-grid`}>
+          {members.map((member) => (
+            <div key={member.name} className="team-card glass-card">
+              <div className="team-meta">
+                <h3>{member.name}</h3>
+                <span className="team-role">{member.role}</span>
+              </div>
+              <p className="team-bio">{member.bio}</p>
+              <div className="team-skills">
+                <strong>Focus:</strong> <span>{member.specialty}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Team() {
   const leadership = [
     {
@@ -27,7 +58,7 @@ export default function Team() {
     {
       name: 'Akshay Parve',
       role: 'Lead Cloud Operations Architect',
-      bio: 'DevOps professional specializing in automated GitHub CI/CD pipelines, Docker container containerization, and AWS load balancing setups.',
+      bio: 'DevOps professional specializing in automated GitHub CI/CD pipelines, Docker containerization, and AWS load balancing setups.',
       specialty: 'Docker, Kubernetes, AWS, Git'
     }
   ];
@@ -53,6 +84,36 @@ export default function Team() {
     }
   ];
 
+  const hrTeam = [
+    {
+      name: 'Manjari Joshi',
+      role: 'HR Lead — Talent Acquisition & People Operations',
+      bio: 'Leads technical recruitment, onboarding workflows, and employee engagement initiatives to build high-performing engineering teams.',
+      specialty: 'Talent Acquisition, Onboarding, HR Operations'
+    },
+    {
+      name: 'Kalyani Joshi',
+      role: 'HR Specialist — Culture & Workforce Management',
+      bio: 'Oversees organizational culture, performance enablement, training coordination, and cross-team people support across Pune operations.',
+      specialty: 'People & Culture, Performance, Employee Relations'
+    }
+  ];
+
+  const mediaPartners = [
+    {
+      name: 'Amit Parve',
+      role: 'Digital & Media Partner',
+      bio: 'Leads brand strategy, digital outreach, creative campaigns, and media communications to expand RJ-TechWorks’ market presence.',
+      specialty: 'Digital Marketing, Brand Strategy, Media Outreach'
+    },
+    {
+      name: 'Akshay Parve',
+      role: 'Digital & Media Partner',
+      bio: 'Drives digital growth initiatives, media production, and online brand positioning across domestic and international channels.',
+      specialty: 'Digital Growth, Content Strategy, Media Production'
+    }
+  ];
+
   return (
     <div className="team-page animate-slide-up">
       {/* Header */}
@@ -61,85 +122,16 @@ export default function Team() {
           <span className="accent-badge">Corporate Structure</span>
           <h1>Meet Our Team</h1>
           <p className="page-header-lead">
-            An elite team of software engineers, cloud architects, and strategic advisors based in Pune.
+            An elite team of software engineers, cloud architects, HR leaders, and strategic advisors based in Pune.
           </p>
         </div>
       </section>
 
-      {/* Founders Section */}
-      <section className="team-section-block section-padding">
-        <div className="container">
-          <div className="section-title">
-            <span className="accent-badge">Leadership</span>
-            <h2>Founding Directors</h2>
-          </div>
-
-          <div className="grid grid-2 stagger-grid">
-            {leadership.map((member, idx) => (
-              <div key={idx} className="team-card glass-card">
-                <div className="team-meta">
-                  <h3>{member.name}</h3>
-                  <span className="team-role">{member.role}</span>
-                </div>
-                <p className="team-bio">{member.bio}</p>
-                <div className="team-skills">
-                  <strong>Focus:</strong> <span>{member.specialty}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Technical Experts Section */}
-      <section className="team-section-block section-padding" style={{ backgroundColor: 'var(--bg-secondary)' }}>
-        <div className="container">
-          <div className="section-title">
-            <span className="accent-badge">Technical Experts</span>
-            <h2>Engineering Leaders</h2>
-          </div>
-
-          <div className="grid grid-2 stagger-grid">
-            {experts.map((member, idx) => (
-              <div key={idx} className="team-card glass-card">
-                <div className="team-meta">
-                  <h3>{member.name}</h3>
-                  <span className="team-role">{member.role}</span>
-                </div>
-                <p className="team-bio">{member.bio}</p>
-                <div className="team-skills">
-                  <strong>Focus:</strong> <span>{member.specialty}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Advisory Team */}
-      <section className="team-section-block section-padding">
-        <div className="container">
-          <div className="section-title">
-            <span className="accent-badge">Strategy</span>
-            <h2>Advisory Board</h2>
-          </div>
-
-          <div className="grid grid-3 stagger-grid">
-            {advisors.map((member, idx) => (
-              <div key={idx} className="team-card glass-card">
-                <div className="team-meta">
-                  <h3>{member.name}</h3>
-                  <span className="team-role">{member.role}</span>
-                </div>
-                <p className="team-bio">{member.bio}</p>
-                <div className="team-skills">
-                  <strong>Focus:</strong> <span>{member.specialty}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <TeamSection badge="Leadership" title="Founding Directors" members={leadership} columns={2} />
+      <TeamSection badge="Technical Experts" title="Engineering Leaders" members={experts} columns={2} altBg />
+      <TeamSection badge="Strategy" title="Advisory Board" members={advisors} columns={3} />
+      <TeamSection badge="People & Culture" title="Human Resources" members={hrTeam} columns={2} altBg />
+      <TeamSection badge="Partners" title="Digital & Media Partners" members={mediaPartners} columns={2} />
     </div>
   );
 }

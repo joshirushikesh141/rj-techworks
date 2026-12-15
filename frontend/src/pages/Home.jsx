@@ -384,9 +384,9 @@ export default function Home({ setCurrentPage }) {
               <p>Java • Microservices • PostgreSQL</p>
             </div>
             <div className="glass-card team-mini-card">
-              <h4>Akshay Parve</h4>
-              <span>Lead Cloud Architect</span>
-              <p>DevOps • CI/CD • Kubernetes</p>
+              <h4>Lakshmikant Joshi</h4>
+              <span>Advisory Board — Data & Azure</span>
+              <p>Data Engineering • Azure • Data Warehouse</p>
             </div>
           </div>
           <div className="text-center" style={{ marginTop: '2.5rem', display: 'flex', justifyContent: 'center' }}>
