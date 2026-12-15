@@ -91,7 +91,14 @@ export default function App() {
     const handlePopState = () => {
       if (isExitingRef.current) return;
 
-      if (currentPageRef.current !== 'home') {
+      const hashPage = getPageFromHash();
+
+      if (hashPage !== 'home' && hashPage !== currentPageRef.current) {
+        currentPageRef.current = hashPage;
+        setCurrentPage(hashPage);
+        setShowExitModal(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (currentPageRef.current !== 'home') {
         currentPageRef.current = 'home';
         setCurrentPage('home');
         setShowExitModal(false);
