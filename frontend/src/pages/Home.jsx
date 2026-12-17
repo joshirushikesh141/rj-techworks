@@ -105,7 +105,7 @@ export default function Home({ setCurrentPage }) {
                 Pune HQ • Global IT Consulting
               </span>
               <h1 className="hero-title">
-                RJ-TechWorks <br />
+                RJTechWorks <br />
                 <span className="hero-typed-wrap">
                   <span className="hero-typed-ghost" aria-hidden="true">{fullText}|</span>
                   <span className="hero-typed-live">
@@ -191,7 +191,7 @@ export default function Home({ setCurrentPage }) {
           <div className="grid grid-2 align-center">
             <div className="overview-image-wrapper">
               <div className="overview-blob glass-card">
-                <span className="blob-title">RJ-TechWorks • Pune</span>
+                <span className="blob-title">RJTechWorks • Pune</span>
                 <p>Driven by technical excellence. Delivering scalable software systems engineered for domestic and international growth.</p>
                 <div className="blob-stats">
                   <div><strong>HQ:</strong> Pradhikaran Nigdi, Pune</div>
@@ -203,7 +203,7 @@ export default function Home({ setCurrentPage }) {
               <span className="accent-badge">Who We Are</span>
               <h2>Empowering Businesses with Digital Scalability</h2>
               <p className="overview-lead">
-                RJ-TechWorks is a modern technology consulting firm headquartered in Pune, Maharashtra. We specialize in turning complex workflow challenges into clean, highly scalable software products.
+                RJTechWorks is a modern technology consulting firm headquartered in Pune, Maharashtra. We specialize in turning complex workflow challenges into clean, highly scalable software products.
               </p>
               <p>
                 Founded by Rushikesh Joshi and Co-Founder Vidya Joshi, alongside technical experts Shilpa Deshmukh and Akshay Parve, we serve domestic Indian enterprises as well as international corporations across Banking, Healthcare, Logistics, and Retail.
@@ -407,13 +407,13 @@ export default function Home({ setCurrentPage }) {
           <div className="section-title">
             <span className="accent-badge">Testimonials</span>
             <h2>Trusted by Industry Leaders</h2>
-            <p>Here is what our domestic and international clients say about partnering with RJ-TechWorks.</p>
+            <p>Here is what our domestic and international clients say about partnering with RJTechWorks.</p>
           </div>
 
           <div className="grid grid-3 stagger-grid">
             <div className="testimonial-card glass-card">
               <div className="tst-rating">★★★★★</div>
-              <p className="tst-quote">"RJ-TechWorks completely re-engineered our core logistics tracking portal. Their Spring Boot microservices structure easily handles our high-traffic scaling needs."</p>
+              <p className="tst-quote">"RJTechWorks completely re-engineered our core logistics tracking portal. Their Spring Boot microservices structure easily handles our high-traffic scaling needs."</p>
               <div className="tst-client">
                 <strong>Director of IT</strong>
                 <span>Global Logistics Provider, Singapore</span>

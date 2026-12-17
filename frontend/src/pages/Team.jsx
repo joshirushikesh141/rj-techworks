@@ -103,7 +103,7 @@ export default function Team() {
     {
       name: 'Amit Parve',
       role: 'Digital & Media Partner',
-      bio: 'Leads brand strategy, digital outreach, creative campaigns, and media communications to expand RJ-TechWorks’ market presence.',
+      bio: 'Leads brand strategy, digital outreach, creative campaigns, and media communications to expand RJTechWorks’ market presence.',
       specialty: 'Digital Marketing, Brand Strategy, Media Outreach'
     },
     {

@@ -69,7 +69,7 @@ export default function BrandLogo({ size = 38, showTagline = false }) {
       </svg>
 
       <div className="brand-wordmark">
-        <span className="logo-text">RJ-TechWorks</span>
+        <span className="logo-text">RJTechWorks</span>
         {showTagline && <span className="logo-subtext">Engineering Digital Future</span>}
       </div>
     </div>

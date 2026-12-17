@@ -108,7 +108,7 @@ export default function Contact({ scrollTarget, onScrolled }) {
         email: formData.email.trim(),
         _replyto: formData.email.trim(),
         subject: formData.subject.trim(),
-        _subject: `RJ-TechWorks Inquiry: ${formData.subject.trim()}`,
+        _subject: `RJTechWorks Inquiry: ${formData.subject.trim()}`,
         message: formData.message.trim()
       });
 
@@ -143,7 +143,7 @@ export default function Contact({ scrollTarget, onScrolled }) {
       <section className="page-header-section">
         <div className="container text-center">
           <span className="accent-badge">Get in Touch</span>
-          <h1>Contact RJ-TechWorks</h1>
+          <h1>Contact RJTechWorks</h1>
           <p className="page-header-lead">
             Have a project in mind or need technical experts? Connect with our Pune headquarters today.
           </p>

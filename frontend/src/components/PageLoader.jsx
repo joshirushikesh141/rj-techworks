@@ -55,7 +55,7 @@ export default function PageLoader({ onFinish }) {
       className={`page-loader ${isExiting ? 'loader-exit' : ''}`}
       role="status"
       aria-live="polite"
-      aria-label="Loading RJ-TechWorks"
+      aria-label="Loading RJTechWorks"
     >
       <div className="loader-grid-bg" aria-hidden="true" />
       <div className="loader-glow loader-glow-1" aria-hidden="true" />

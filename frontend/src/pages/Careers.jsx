@@ -156,7 +156,7 @@ export default function Careers() {
         _replyto: formData.email.trim(),
         experience_years: formData.expYears.trim(),
         notes: formData.notes.trim() || 'N/A',
-        _subject: `RJ-TechWorks Career Application: ${selectedJob.title}`
+        _subject: `RJTechWorks Career Application: ${selectedJob.title}`
       });
 
       if (result.ok) {
@@ -324,7 +324,7 @@ export default function Careers() {
       {/* Header */}
       <section className="page-header-section">
         <div className="container text-center">
-          <span className="accent-badge">Join RJ-TechWorks</span>
+          <span className="accent-badge">Join RJTechWorks</span>
           <h1>Careers & Open Roles</h1>
           <p className="page-header-lead">
             Build the next generation of enterprise systems. We offer hybrid working, flexible hours, and cutting-edge projects.

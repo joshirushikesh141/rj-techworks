@@ -43,7 +43,7 @@ export default function Footer({ setCurrentPage }) {
         subscriber_email: trimmed,
         email: trimmed,
         _replyto: trimmed,
-        _subject: 'RJ-TechWorks Newsletter Subscription',
+        _subject: 'RJTechWorks Newsletter Subscription',
         message: `New newsletter subscription from ${trimmed}`
       });
 
@@ -114,7 +114,7 @@ export default function Footer({ setCurrentPage }) {
         <div className="footer-col address-col">
           <h3>Corporate Office</h3>
           <p className="footer-address">
-            <strong>RJ-TechWorks</strong><br />
+            <strong>RJTechWorks</strong><br />
             Level 3, D Block, GPRA Quarters,<br />
             Pradhikaran Nigdi,<br />
             Pune 411044, Maharashtra,<br />
@@ -148,7 +148,7 @@ export default function Footer({ setCurrentPage }) {
       </div>
 
       <div className="container footer-bottom">
-        <p>&copy; {new Date().getFullYear()} RJ-TechWorks, Pune. All Rights Reserved. Serving domestic and international enterprise clients.</p>
+        <p>&copy; {new Date().getFullYear()} RJTechWorks, Pune. All Rights Reserved. Serving domestic and international enterprise clients.</p>
         <div className="footer-bottom-links">
           <a href="#privacy" onClick={(e) => e.preventDefault()}>Privacy Policy</a>
           <a href="#terms" onClick={(e) => e.preventDefault()}>Terms of Service</a>

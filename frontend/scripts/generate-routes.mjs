@@ -18,7 +18,7 @@ function buildJsonLd(pageKey, meta) {
   const org = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'RJ-TechWorks',
+    name: 'RJTechWorks',
     url: `${SITE_ORIGIN}/`,
     address: {
       '@type': 'PostalAddress',
@@ -83,7 +83,7 @@ const notFoundHtml = `<!doctype html>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Page Not Found - RJ-TechWorks</title>
+    <title>Page Not Found - RJTechWorks</title>
     <style>
       body { font-family: system-ui, -apple-system, sans-serif; background: #fffaf5; color: #0f172a; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 1.5rem; text-align: center; }
       .box { max-width: 440px; padding: 2.25rem; background: #ffffff; border: 1px solid rgba(217,119,6,0.25); border-radius: 18px; box-shadow: 0 12px 32px rgba(15,23,42,0.08); }
@@ -95,7 +95,7 @@ const notFoundHtml = `<!doctype html>
   <body>
     <div class="box">
       <h1>404 - Page Not Found</h1>
-      <p>The page you requested does not exist on RJ-TechWorks.</p>
+      <p>The page you requested does not exist on RJTechWorks.</p>
       <a href="/">Back to Home</a>
     </div>
   </body>

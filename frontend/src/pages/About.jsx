@@ -26,7 +26,7 @@ export default function About() {
   ];
 
   const milestones = [
-    { year: '2021', title: 'Corporate Inception', desc: 'RJ-TechWorks was founded by Rushikesh Joshi and Vidya Joshi in Pune, targeting custom web and database solutions.' },
+    { year: '2021', title: 'Corporate Inception', desc: 'RJTechWorks was founded by Rushikesh Joshi and Vidya Joshi in Pune, targeting custom web and database solutions.' },
     { year: '2022', title: 'Global Delivery Model', desc: 'Expanded our operations to serve international clients in Singapore and North America, launching our cloud integration practice.' },
     { year: '2023', title: 'Enterprise Scale', desc: 'Welcomed Senior Architects Shilpa Deshmukh and Akshay Parve to head our Java, Spring Boot, and microservices divisions.' },
     { year: '2024', title: 'Proprietary SaaS Design', desc: 'Began architecture planning and implementation of our enterprise platforms, Nexus and CoreFlow.' },
@@ -40,7 +40,7 @@ export default function About() {
       <section className="page-header-section">
         <div className="container text-center">
           <span className="accent-badge">Who We Are</span>
-          <h1>About RJ-TechWorks</h1>
+          <h1>About RJTechWorks</h1>
           <p className="page-header-lead">
             A premium IT consulting and custom software engineering firm based in Pune, India.
           </p>
@@ -54,7 +54,7 @@ export default function About() {
             <div className="narrative-left">
               <h2>Engineering Digital Infrastructure Since 2021</h2>
               <p className="lead-text">
-                At RJ-TechWorks, we bridge the gap between complex business requirements and modern, bulletproof software systems.
+                At RJTechWorks, we bridge the gap between complex business requirements and modern, bulletproof software systems.
               </p>
               <p>
                 From our corporate headquarters in Pradhikaran Nigdi, Pune, Maharashtra, we have grown from a boutique engineering house to an elite group of system developers, cloud operations specialists, and automation experts.

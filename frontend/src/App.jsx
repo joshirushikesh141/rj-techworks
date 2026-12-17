@@ -270,7 +270,7 @@ export default function App({ initialPage }) {
               </svg>
             </div>
             <h3 id="exit-modal-title">Exit Website?</h3>
-            <p>Are you sure you want to leave RJ-TechWorks?</p>
+            <p>Are you sure you want to leave RJTechWorks?</p>
             <div className="exit-modal-actions">
               <button type="button" className="btn btn-secondary" onClick={handleStayOnSite}>
                 Stay on Site
