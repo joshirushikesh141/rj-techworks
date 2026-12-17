@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import BrandLogo from './BrandLogo';
 import { sendFormEmail } from '../utils/sendFormEmail';
 import './Footer.css';
@@ -8,6 +8,22 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export default function Footer({ setCurrentPage }) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState({ loading: false, success: '', error: '' });
+  const [legalDocument, setLegalDocument] = useState(null);
+
+  useEffect(() => {
+    if (!legalDocument) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setLegalDocument(null);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [legalDocument]);
 
   const handleEmailChange = (e) => {
     const val = e.target.value;
@@ -150,10 +166,87 @@ export default function Footer({ setCurrentPage }) {
       <div className="container footer-bottom">
         <p>&copy; {new Date().getFullYear()} RJTechWorks, Pune. All Rights Reserved. Serving domestic and international enterprise clients.</p>
         <div className="footer-bottom-links">
-          <a href="#privacy" onClick={(e) => e.preventDefault()}>Privacy Policy</a>
-          <a href="#terms" onClick={(e) => e.preventDefault()}>Terms of Service</a>
+          <a href="#privacy" onClick={(e) => { e.preventDefault(); setLegalDocument('privacy'); }}>Privacy Policy</a>
+          <a href="#terms" onClick={(e) => { e.preventDefault(); setLegalDocument('terms'); }}>Terms of Service</a>
         </div>
       </div>
+
+      {legalDocument && (
+        <div
+          className="legal-modal-overlay"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setLegalDocument(null);
+          }}
+        >
+          <section
+            className="legal-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="legal-modal-title"
+          >
+            <button
+              type="button"
+              className="legal-modal-close"
+              onClick={() => setLegalDocument(null)}
+              aria-label="Close document"
+              autoFocus
+            >
+              ×
+            </button>
+
+            {legalDocument === 'privacy' ? (
+              <>
+                <span className="accent-badge">RJTechWorks</span>
+                <h2 id="legal-modal-title">Privacy Policy</h2>
+                <p className="legal-updated">Last updated: December 17, 2026</p>
+
+                <h3>Information you provide</h3>
+                <p>When you use our contact form, career application form, or newsletter signup, you may provide your name, email address, experience details, and the message or application information you choose to submit.</p>
+
+                <h3>How submissions are handled</h3>
+                <p>Form submissions are sent to RJTechWorks by FormSubmit, a third-party form delivery service. The information is used to respond to enquiries, review applications, or manage newsletter requests. FormSubmit processes submissions under its own privacy practices.</p>
+
+                <h3>Keep sensitive information out of forms</h3>
+                <p>Please do not submit passwords, one-time passcodes, payment card or bank details, or other sensitive financial information through this website.</p>
+
+                <div className="legal-alert" role="note">
+                  <strong>Fraud and payment warning</strong>
+                  <p>This website does not accept payments. Do not send money or share banking details, passwords, or OTPs with anyone claiming to represent RJTechWorks. Be cautious of unsolicited payment requests, job offers, deposits, or registration fees.</p>
+                </div>
+
+                <h3>Third-party services and links</h3>
+                <p>Our forms rely on FormSubmit to deliver messages. The website may also link to third-party sites; their privacy policies and practices are separate from ours.</p>
+
+                <h3>Questions</h3>
+                <p>For a privacy question or to request help with information you submitted, contact us through the Contact page on this website.</p>
+              </>
+            ) : (
+              <>
+                <span className="accent-badge">RJTechWorks</span>
+                <h2 id="legal-modal-title">Terms of Service</h2>
+                <p className="legal-updated">Last updated: December 17, 2026</p>
+
+                <h3>Using this website</h3>
+                <p>This website provides general information about RJTechWorks, its services, products, careers, and ways to contact the team. Information may be updated as the business changes.</p>
+
+                <h3>No payments through this website</h3>
+                <p>RJTechWorks does not collect payments through this website. Do not transfer money, pay an interview or registration fee, or act on a payment request just because it uses our name, logo, or a similar-looking email address.</p>
+
+                <div className="legal-alert" role="note">
+                  <strong>Stay alert for impersonation and fraud</strong>
+                  <p>Fraudsters may impersonate companies or recruiters. Independently verify any request using the Contact page on rjtechworks.online before sharing information or taking action. Never share an OTP, password, card details, or bank credentials. Report suspicious messages and do not open unexpected payment links.</p>
+                </div>
+
+                <h3>Enquiries and applications</h3>
+                <p>Submitting a contact or career form does not create a contract, guarantee a job, or require payment. Please provide information you are authorized to share and keep sensitive financial or account credentials out of submissions.</p>
+
+                <h3>Third-party websites</h3>
+                <p>Links to external websites are provided for convenience. RJTechWorks does not control those sites and their terms apply when you use them.</p>
+              </>
+            )}
+          </section>
+        </div>
+      )}
     </footer>
   );
 }
