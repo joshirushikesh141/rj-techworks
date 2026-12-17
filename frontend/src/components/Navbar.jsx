@@ -30,17 +30,18 @@ export default function Navbar({ currentPage, setCurrentPage }) {
   };
 
   const navLinks = [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About Us' },
-    { id: 'services', label: 'Services' },
-    { id: 'products', label: 'Products' },
-    { id: 'technologies', label: 'Technologies' },
-    { id: 'industries', label: 'Industries' },
-    { id: 'team', label: 'Team' },
-    { id: 'careers', label: 'Careers' }
+    { id: 'home', path: '/', label: 'Home' },
+    { id: 'about', path: '/about', label: 'About Us' },
+    { id: 'services', path: '/services', label: 'Services' },
+    { id: 'products', path: '/products', label: 'Products' },
+    { id: 'technologies', path: '/technologies', label: 'Technologies' },
+    { id: 'industries', path: '/industries', label: 'Industries' },
+    { id: 'team', path: '/team', label: 'Team' },
+    { id: 'careers', path: '/careers', label: 'Careers' }
   ];
 
-  const handleLinkClick = (pageId) => {
+  const handleLinkClick = (e, pageId) => {
+    if (e) e.preventDefault();
     setCurrentPage(pageId);
     setIsMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -50,20 +51,25 @@ export default function Navbar({ currentPage, setCurrentPage }) {
     <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container nav-container">
         {/* Brand Logo with explicit spacing before navigation tabs */}
-        <div className="nav-logo" onClick={() => handleLinkClick('home')} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && handleLinkClick('home')}>
+        <a
+          href="/"
+          className="nav-logo"
+          onClick={(e) => handleLinkClick(e, 'home')}
+        >
           <BrandLogo size={36} />
-        </div>
+        </a>
 
         {/* Desktop Links */}
         <ul className="nav-links">
           {navLinks.map((link) => (
             <li key={link.id}>
-              <button
+              <a
+                href={link.path}
                 className={`nav-link-btn ${currentPage === link.id ? 'active' : ''}`}
-                onClick={() => handleLinkClick(link.id)}
+                onClick={(e) => handleLinkClick(e, link.id)}
               >
                 {link.label}
-              </button>
+              </a>
             </li>
           ))}
         </ul>
@@ -85,12 +91,13 @@ export default function Navbar({ currentPage, setCurrentPage }) {
           </button>
 
           {/* Contact Button */}
-          <button
+          <a
+            href="/contact"
             className="btn btn-primary nav-cta"
-            onClick={() => handleLinkClick('contact')}
+            onClick={(e) => handleLinkClick(e, 'contact')}
           >
             Get in Touch
-          </button>
+          </a>
 
           {/* Hamburger Menu Toggle (Mobile) */}
           <button
@@ -115,21 +122,23 @@ export default function Navbar({ currentPage, setCurrentPage }) {
         <ul className="mobile-nav-links">
           {navLinks.map((link) => (
             <li key={link.id}>
-              <button
+              <a
+                href={link.path}
                 className={`mobile-nav-link-btn ${currentPage === link.id ? 'active' : ''}`}
-                onClick={() => handleLinkClick(link.id)}
+                onClick={(e) => handleLinkClick(e, link.id)}
               >
                 {link.label}
-              </button>
+              </a>
             </li>
           ))}
           <li>
-            <button
+            <a
+              href="/contact"
               className={`mobile-nav-link-btn ${currentPage === 'contact' ? 'active' : ''}`}
-              onClick={() => handleLinkClick('contact')}
+              onClick={(e) => handleLinkClick(e, 'contact')}
             >
-              Contact Us
-            </button>
+              Contact
+            </a>
           </li>
         </ul>
       </div>

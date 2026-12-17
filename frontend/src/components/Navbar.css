@@ -93,6 +93,7 @@
 }
 
 .nav-link-btn {
+  display: inline-block;
   font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 500;
@@ -301,6 +302,7 @@
 }
 
 .mobile-nav-link-btn {
+  display: block;
   width: 100%;
   text-align: left;
   font-size: 1.08rem;

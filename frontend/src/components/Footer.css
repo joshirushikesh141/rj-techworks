@@ -86,16 +86,17 @@
   gap: 0.75rem;
 }
 
-.footer-links button {
+.footer-links a {
+  display: inline-block;
   text-align: left;
   color: var(--text-secondary);
   font-size: 0.95rem;
   cursor: pointer;
-  transition: color var(--transition-fast);
+  transition: color var(--transition-fast), transform var(--transition-fast);
   padding: 0.2rem 0;
 }
 
-.footer-links button:hover {
+.footer-links a:hover {
   color: var(--accent-primary);
   transform: translateX(3px);
 }

@@ -67,7 +67,8 @@ export default function Footer({ setCurrentPage }) {
     }
   };
 
-  const handleLinkClick = (pageId) => {
+  const handleLinkClick = (e, pageId) => {
+    if (e) e.preventDefault();
     setCurrentPage(pageId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -77,9 +78,9 @@ export default function Footer({ setCurrentPage }) {
       <div className="container footer-grid">
         {/* Info Column */}
         <div className="footer-col info-col">
-          <div className="footer-logo" onClick={() => handleLinkClick('home')}>
+          <a href="/" className="footer-logo" onClick={(e) => handleLinkClick(e, 'home')}>
             <BrandLogo size={38} showTagline={true} />
-          </div>
+          </a>
           <p className="footer-desc">
             Next-generation software engineering and IT consulting services from Pune, India. Delivering scalable cloud, web, mobile, and AI-driven systems worldwide.
           </p>
@@ -100,14 +101,15 @@ export default function Footer({ setCurrentPage }) {
         <div className="footer-col">
           <h3>Quick Links</h3>
           <ul className="footer-links">
-            <li><button onClick={() => handleLinkClick('home')}>Home</button></li>
-            <li><button onClick={() => handleLinkClick('about')}>About Us</button></li>
-            <li><button onClick={() => handleLinkClick('services')}>Services</button></li>
-            <li><button onClick={() => handleLinkClick('products')}>Products</button></li>
-            <li><button onClick={() => handleLinkClick('technologies')}>Technologies</button></li>
-            <li><button onClick={() => handleLinkClick('industries')}>Industries</button></li>
-            <li><button onClick={() => handleLinkClick('team')}>Team Structure</button></li>
-            <li><button onClick={() => handleLinkClick('careers')}>Careers</button></li>
+            <li><a href="/" onClick={(e) => handleLinkClick(e, 'home')}>Home</a></li>
+            <li><a href="/about" onClick={(e) => handleLinkClick(e, 'about')}>About Us</a></li>
+            <li><a href="/services" onClick={(e) => handleLinkClick(e, 'services')}>Services</a></li>
+            <li><a href="/products" onClick={(e) => handleLinkClick(e, 'products')}>Products</a></li>
+            <li><a href="/technologies" onClick={(e) => handleLinkClick(e, 'technologies')}>Technologies</a></li>
+            <li><a href="/industries" onClick={(e) => handleLinkClick(e, 'industries')}>Industries</a></li>
+            <li><a href="/team" onClick={(e) => handleLinkClick(e, 'team')}>Team</a></li>
+            <li><a href="/careers" onClick={(e) => handleLinkClick(e, 'careers')}>Careers</a></li>
+            <li><a href="/contact" onClick={(e) => handleLinkClick(e, 'contact')}>Contact</a></li>
           </ul>
         </div>
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -19,9 +19,10 @@ import Contact from './pages/Contact';
 
 const VALID_PAGES = new Set(Object.keys(ROUTE_META));
 
-const getRoutePath = (pageId) => (ROUTE_META[pageId]?.path || '/');
+const getRoutePath = (pageId) => ROUTE_META[pageId]?.path || '/';
 
 const getPageFromLocation = () => {
+  if (typeof window === 'undefined') return 'home';
   const cleanPath = window.location.pathname.replace(/\/+$/, '').replace(/^\//, '').toLowerCase();
   if (VALID_PAGES.has(cleanPath)) return cleanPath;
 
@@ -32,6 +33,7 @@ const getPageFromLocation = () => {
 };
 
 function syncDocumentHead(pageId) {
+  if (typeof document === 'undefined') return;
   const meta = ROUTE_META[pageId] || ROUTE_META.home;
   document.title = meta.title;
 
@@ -49,22 +51,28 @@ function syncDocumentHead(pageId) {
   canonicalEl.setAttribute('href', meta.canonical);
 }
 
-export default function App() {
-  const [currentPage, setCurrentPage] = useState(getPageFromLocation);
+export default function App({ initialPage }) {
+  const [currentPage, setCurrentPage] = useState(() => initialPage || getPageFromLocation());
   const [showExitModal, setShowExitModal] = useState(false);
-  const [showLoader, setShowLoader] = useState(true);
+  const [showLoader, setShowLoader] = useState(false);
   const [scrollTarget, setScrollTarget] = useState(null);
 
   const currentPageRef = useRef(currentPage);
   const isExitingRef = useRef(false);
   const gestureArmedRef = useRef(false);
 
+  // Enable landing loader synchronously before first paint without causing SSR hydration mismatch
+  const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+  useIsomorphicLayoutEffect(() => {
+    setShowLoader(true);
+  }, []);
+
   useEffect(() => {
     currentPageRef.current = currentPage;
     syncDocumentHead(currentPage);
   }, [currentPage]);
 
-  // Lock body scroll while opening loader is visible (prevents mobile bounce/instability)
+  // Lock body scroll while opening loader is visible
   useEffect(() => {
     if (!showLoader) return;
     const prevOverflow = document.body.style.overflow;
@@ -77,7 +85,7 @@ export default function App() {
   // Initialize history root + guard entries so Back from any subpage returns to Home (/),
   // and Back from Home triggers the exit confirmation popup.
   useEffect(() => {
-    const initialPage = getPageFromLocation();
+    const startPage = getPageFromLocation();
 
     const armHomeGuard = () => {
       const state = window.history.state;
@@ -86,12 +94,12 @@ export default function App() {
       window.history.pushState({ page: 'home', guard: true }, '', '/');
     };
 
-    if (initialPage === 'home') {
+    if (startPage === 'home') {
       armHomeGuard();
     } else if (!window.history.state?.page) {
       window.history.replaceState({ page: 'home', root: true }, '', '/');
       window.history.pushState({ page: 'home', guard: true }, '', '/');
-      window.history.pushState({ page: initialPage }, '', getRoutePath(initialPage));
+      window.history.pushState({ page: startPage }, '', getRoutePath(startPage));
     }
 
     const handleFirstGesture = () => {
