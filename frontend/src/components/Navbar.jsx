@@ -5,7 +5,7 @@ import './Navbar.css';
 export default function Navbar({ currentPage, setCurrentPage }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState('light');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,7 +16,7 @@ export default function Navbar({ currentPage, setCurrentPage }) {
   }, []);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') || 'dark';
+    const savedTheme = localStorage.getItem('theme') || 'light';
     setTheme(savedTheme);
     document.documentElement.setAttribute('data-theme', savedTheme);
     document.documentElement.setAttribute('data-palette', 'amber');
