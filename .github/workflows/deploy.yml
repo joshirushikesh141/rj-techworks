@@ -1,4 +1,4 @@
-name: Deploy RJ-TechWorks to GitHub Pages
+name: Deploy RJTechWorks to GitHub Pages
 
 on:
   push:

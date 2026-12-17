@@ -1,11 +1,11 @@
-# RJ-TechWorks Corporate Website
+# RJTechWorks Corporate Website
 
-Corporate website for **RJ-TechWorks** (Level 3, D Block, GPRA Quarters, Pradhikaran Nigdi, Pune 411044, Maharashtra, India), built with React.js, HTML5, CSS3, and Vite for static deployment on GitHub Pages.
+Corporate website for **RJTechWorks** (Level 3, D Block, GPRA Quarters, Pradhikaran Nigdi, Pune 411044, Maharashtra, India), built with React.js, HTML5, CSS3, and Vite for static deployment on GitHub Pages.
 
 ## Repository Structure
 
 ```
-rj-techworks/
+rjtechworks/
 ├── .github/workflows/deploy.yml   # Automated GitHub Pages deployment
 └── frontend/                      # React.js + Vite Web Client
     ├── src/                       # Components, Pages, Styles

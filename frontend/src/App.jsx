@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -54,18 +54,14 @@ function syncDocumentHead(pageId) {
 export default function App({ initialPage }) {
   const [currentPage, setCurrentPage] = useState(() => initialPage || getPageFromLocation());
   const [showExitModal, setShowExitModal] = useState(false);
-  const [showLoader, setShowLoader] = useState(false);
+  // Render the opening loader on the server too, so pre-rendered page content
+  // cannot appear before React mounts and displays the loader.
+  const [showLoader, setShowLoader] = useState(true);
   const [scrollTarget, setScrollTarget] = useState(null);
 
   const currentPageRef = useRef(currentPage);
   const isExitingRef = useRef(false);
   const gestureArmedRef = useRef(false);
-
-  // Enable landing loader synchronously before first paint without causing SSR hydration mismatch
-  const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
-  useIsomorphicLayoutEffect(() => {
-    setShowLoader(true);
-  }, []);
 
   useEffect(() => {
     currentPageRef.current = currentPage;
