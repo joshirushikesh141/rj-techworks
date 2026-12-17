@@ -1,6 +1,10 @@
 .page-loader {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
   z-index: 20000;
   background-color: var(--bg-primary);
   display: flex;
@@ -8,15 +12,18 @@
   justify-content: center;
   padding: 1.5rem;
   overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: opacity, transform;
   transition: opacity 0.44s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.44s ease;
+    transform 0.44s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .page-loader.loader-exit {
   opacity: 0;
-  transform: scale(1.03);
-  filter: blur(6px);
+  transform: scale(1.02);
   pointer-events: none;
 }
 
@@ -141,16 +148,17 @@
 
 .loader-progress-pct {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--accent-primary);
-  min-width: 38px;
+  min-width: 44px;
   text-align: right;
 }
 
 @keyframes loaderPulse {
-  0%, 100% { opacity: 0.45; transform: scale(1); }
-  50% { opacity: 0.95; transform: scale(1.02); }
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.95; }
 }
 
 @keyframes loaderSweep {

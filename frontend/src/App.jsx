@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import PageLoader from './components/PageLoader';
+import { ROUTE_META } from './routesMeta';
 import './App.css';
 
 // Page Imports
@@ -16,27 +17,40 @@ import Team from './pages/Team';
 import Careers from './pages/Careers';
 import Contact from './pages/Contact';
 
-const VALID_PAGES = new Set([
-  'home',
-  'about',
-  'services',
-  'products',
-  'technologies',
-  'industries',
-  'team',
-  'careers',
-  'contact'
-]);
+const VALID_PAGES = new Set(Object.keys(ROUTE_META));
 
-const getBaseUrl = () => window.location.pathname + window.location.search;
+const getRoutePath = (pageId) => (ROUTE_META[pageId]?.path || '/');
 
-const getPageFromHash = () => {
+const getPageFromLocation = () => {
+  const cleanPath = window.location.pathname.replace(/\/+$/, '').replace(/^\//, '').toLowerCase();
+  if (VALID_PAGES.has(cleanPath)) return cleanPath;
+
   const hash = window.location.hash.replace('#', '').toLowerCase();
-  return VALID_PAGES.has(hash) ? hash : 'home';
+  if (VALID_PAGES.has(hash)) return hash;
+
+  return 'home';
 };
 
+function syncDocumentHead(pageId) {
+  const meta = ROUTE_META[pageId] || ROUTE_META.home;
+  document.title = meta.title;
+
+  const descEl = document.querySelector('meta[name="description"]');
+  if (descEl) {
+    descEl.setAttribute('content', meta.description);
+  }
+
+  let canonicalEl = document.querySelector('link[rel="canonical"]');
+  if (!canonicalEl) {
+    canonicalEl = document.createElement('link');
+    canonicalEl.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonicalEl);
+  }
+  canonicalEl.setAttribute('href', meta.canonical);
+}
+
 export default function App() {
-  const [currentPage, setCurrentPage] = useState(getPageFromHash);
+  const [currentPage, setCurrentPage] = useState(getPageFromLocation);
   const [showExitModal, setShowExitModal] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
   const [scrollTarget, setScrollTarget] = useState(null);
@@ -47,39 +61,46 @@ export default function App() {
 
   useEffect(() => {
     currentPageRef.current = currentPage;
+    syncDocumentHead(currentPage);
   }, [currentPage]);
 
-  // Initialize history root + guard entries so Back from any subpage returns to Home,
+  // Lock body scroll while opening loader is visible (prevents mobile bounce/instability)
+  useEffect(() => {
+    if (!showLoader) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [showLoader]);
+
+  // Initialize history root + guard entries so Back from any subpage returns to Home (/),
   // and Back from Home triggers the exit confirmation popup.
   useEffect(() => {
-    const baseUrl = getBaseUrl();
-    const initialPage = getPageFromHash();
+    const initialPage = getPageFromLocation();
 
     const armHomeGuard = () => {
       const state = window.history.state;
-      if (state?.guard || state?.page && state.page !== 'home') return;
-      window.history.replaceState({ page: 'home', root: true }, '', baseUrl);
-      window.history.pushState({ page: 'home', guard: true }, '', baseUrl);
+      if (state?.guard || (state?.page && state.page !== 'home')) return;
+      window.history.replaceState({ page: 'home', root: true }, '', '/');
+      window.history.pushState({ page: 'home', guard: true }, '', '/');
     };
 
     if (initialPage === 'home') {
       armHomeGuard();
     } else if (!window.history.state?.page) {
-      window.history.replaceState({ page: 'home', root: true }, '', baseUrl);
-      window.history.pushState({ page: 'home', guard: true }, '', baseUrl);
-      window.history.pushState({ page: initialPage }, '', `#${initialPage}`);
+      window.history.replaceState({ page: 'home', root: true }, '', '/');
+      window.history.pushState({ page: 'home', guard: true }, '', '/');
+      window.history.pushState({ page: initialPage }, '', getRoutePath(initialPage));
     }
 
-    // Modern browsers (Chrome/Edge/Safari) may skip pushState entries created before
-    // any user gesture. Re-arm on the first real interaction while on Home.
     const handleFirstGesture = () => {
       if (gestureArmedRef.current) return;
       gestureArmedRef.current = true;
       if (currentPageRef.current === 'home' && !window.history.state?.guard) {
         armHomeGuard();
       } else if (currentPageRef.current === 'home' && window.history.state?.guard) {
-        // Refresh guard under active user gesture so Chromium won't mark it skippable
-        window.history.replaceState({ page: 'home', guard: true, activated: true }, '', baseUrl);
+        window.history.replaceState({ page: 'home', guard: true, activated: true }, '', '/');
       }
       window.removeEventListener('pointerdown', handleFirstGesture);
       window.removeEventListener('keydown', handleFirstGesture);
@@ -91,22 +112,21 @@ export default function App() {
     const handlePopState = () => {
       if (isExitingRef.current) return;
 
-      const hashPage = getPageFromHash();
+      const locPage = getPageFromLocation();
 
-      if (hashPage !== 'home' && hashPage !== currentPageRef.current) {
-        currentPageRef.current = hashPage;
-        setCurrentPage(hashPage);
+      if (locPage !== 'home' && locPage !== currentPageRef.current) {
+        currentPageRef.current = locPage;
+        setCurrentPage(locPage);
         setShowExitModal(false);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else if (currentPageRef.current !== 'home') {
         currentPageRef.current = 'home';
         setCurrentPage('home');
         setShowExitModal(false);
-        window.history.replaceState({ page: 'home', guard: true }, '', baseUrl);
+        window.history.replaceState({ page: 'home', guard: true }, '', '/');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        // User clicked Back while on the Home page: restore guard and show exit popup
-        window.history.pushState({ page: 'home', guard: true }, '', baseUrl);
+        window.history.pushState({ page: 'home', guard: true }, '', '/');
         setShowExitModal(true);
       }
     };
@@ -148,9 +168,9 @@ export default function App() {
       }
       return;
     } else if (currentPageRef.current === 'home') {
-      window.history.pushState({ page: target }, '', `#${target}`);
+      window.history.pushState({ page: target }, '', getRoutePath(target));
     } else {
-      window.history.replaceState({ page: target }, '', `#${target}`);
+      window.history.replaceState({ page: target }, '', getRoutePath(target));
     }
 
     currentPageRef.current = target;
@@ -169,7 +189,6 @@ export default function App() {
   const handleConfirmExit = () => {
     isExitingRef.current = true;
     setShowExitModal(false);
-    // Step back past both the guard entry and the root entry
     if (window.history.length > 2) {
       window.history.go(-2);
     } else {
